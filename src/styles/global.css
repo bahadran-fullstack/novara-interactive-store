@@ -1195,9 +1195,19 @@ body.cursor-on .cursor-dot.is-dark {
 
 @media (min-width: 900px) {
   .hero__bottom {
-    grid-template-columns: minmax(0, 0.9fr) auto minmax(0, 0.5fr);
+    grid-template-columns: minmax(0, 0.85fr) auto auto;
     align-items: end;
-    gap: clamp(16px, 3vw, 48px);
+    gap: clamp(16px, 3vw, 44px);
+  }
+  .hero__bottom .hero__meta {
+    white-space: nowrap;
+    font-size: 9.5px;
+  }
+}
+
+@media (max-width: 1340px) and (min-width: 900px) {
+  .hero__bottom .hero__meta .num {
+    display: none;
   }
 }
 

@@ -74,8 +74,8 @@ export function initHeroScene(container: HTMLElement): SceneHandle | null {
     clearcoatRoughness: 0.5,
     envMapIntensity: 0.9,
   });
-  const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.78, 64, 48), ceramic);
-  sphere.position.set(-3.35, -1.05, -3.1);
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.46, 64, 48), ceramic);
+  sphere.position.set(0.35, -1.95, -1.35);
   world.add(sphere);
 
   /* ---------- persimmon satellite ---------- */
@@ -232,7 +232,7 @@ export function initHeroScene(container: HTMLElement): SceneHandle | null {
     knot.rotation.x = 0.4 + Math.sin(t * 0.22) * 0.16 + smooth.y * 0.16;
     knot.rotation.z = 0.1 + Math.cos(t * 0.18) * 0.12;
 
-    sphere.position.y = -1.05 + Math.sin(t * 0.6) * 0.12;
+    sphere.position.y = -1.95 + Math.sin(t * 0.6) * 0.12;
     satellite.position.x = 2.05 + Math.cos(t * 0.35) * 0.16;
     satellite.position.y = 1.35 + Math.sin(t * 0.5) * 0.14;
 
