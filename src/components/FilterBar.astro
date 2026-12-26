@@ -7,14 +7,15 @@ export interface Props {
   showSearch?: boolean;
 }
 const { showSort = true, showSearch = false } = Astro.props;
+const fa = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
 ---
 
 <div class="shopbar">
   <div class="chip-row" data-shop-filters>
-    <button class="chip is-active" type="button" data-filter="all">All ({products.length})</button>
+    <button class="chip is-active" type="button" data-filter="all">همه ({fa(products.length)})</button>
     {categories.map((c) => (
       <button class="chip" type="button" data-filter={c.slug}>
-        {c.name} ({products.filter((p) => p.category === c.slug).length})
+        {c.name} ({fa(products.filter((p) => p.category === c.slug).length)})
       </button>
     ))}
   </div>
@@ -24,20 +25,21 @@ const { showSort = true, showSearch = false } = Astro.props;
         <Icon name="search" size={14} />
         <input
           type="search"
-          placeholder="Search"
+          placeholder="جست‌وجو"
           data-inline-search
-          style="border:0;background:none;outline:none;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:10px 0;width:130px"
+          aria-label="جست‌وجو در محصولات"
+          style="border:0;background:none;outline:none;font-family:var(--font-sans);font-size:12px;padding:10px 0;width:120px"
         />
       </label>
     )}
-    <span class="results-count" data-results-count>{products.length} objects</span>
+    <span class="results-count" data-results-count>{fa(products.length)} شیء</span>
     {showSort && (
-      <select class="select" data-sort aria-label="Sort products">
-        <option value="featured">Featured</option>
-        <option value="price-asc">Price ↑</option>
-        <option value="price-desc">Price ↓</option>
-        <option value="name">A–Z</option>
-        <option value="rating">Rating</option>
+      <select class="select" data-sort aria-label="مرتب‌سازی">
+        <option value="featured">منتخب</option>
+        <option value="price-asc">ارزان‌ترین</option>
+        <option value="price-desc">گران‌ترین</option>
+        <option value="name">الفبا</option>
+        <option value="rating">امتیاز</option>
       </select>
     )}
   </div>
@@ -48,6 +50,7 @@ const { showSort = true, showSearch = false } = Astro.props;
   const sort = document.querySelector<HTMLSelectElement>('[data-sort]');
   const countEl = document.querySelector<HTMLElement>('[data-results-count]');
   const searchInput = document.querySelector<HTMLInputElement>('[data-inline-search]');
+  const fa = (n: number): string => new Intl.NumberFormat('fa-IR').format(n);
 
   if (grid) {
     const cards = Array.from(grid.querySelectorAll<HTMLElement>('.pcard'));
@@ -65,7 +68,7 @@ const { showSort = true, showSearch = false } = Astro.props;
         card.style.display = visible ? '' : 'none';
         if (visible) shown += 1;
       });
-      if (countEl) countEl.textContent = `${shown} object${shown === 1 ? '' : 's'}`;
+      if (countEl) countEl.textContent = `${fa(shown)} شیء`;
 
       const sorter = sort?.value ?? 'featured';
       const sorted = [...cards].sort((a, b) => {
@@ -73,7 +76,7 @@ const { showSort = true, showSearch = false } = Astro.props;
         const pb = Number(b.dataset.price ?? 0);
         if (sorter === 'price-asc') return pa - pb;
         if (sorter === 'price-desc') return pb - pa;
-        if (sorter === 'name') return (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '');
+        if (sorter === 'name') return (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '', 'fa');
         if (sorter === 'rating') return Number(b.dataset.rating ?? 0) - Number(a.dataset.rating ?? 0);
         return Number(a.dataset.order ?? 0) - Number(b.dataset.order ?? 0);
       });
@@ -94,7 +97,6 @@ const { showSort = true, showSearch = false } = Astro.props;
       apply();
     });
 
-    // deep link: /shop?category=textiles
     const params = new URLSearchParams(window.location.search);
     const initial = params.get('category');
     if (initial) {

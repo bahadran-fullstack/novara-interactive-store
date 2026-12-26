@@ -18,7 +18,7 @@ if (await page.isVisible('.drawer.is-open')) { await clickSel('[data-drawer-clos
 let count = await page.evaluate(()=>localStorage.getItem('novara:cart:v1'));
 ok('add to cart persists to localStorage', !!count && JSON.parse(count).length===1);
 const badge = await page.textContent('[data-cart-count]');
-ok('header badge updates', badge.trim()==='1');
+ok('header badge updates', badge.trim()==='۱');
 
 // drawer
 await clickSel('[data-drawer-open]');
@@ -48,10 +48,10 @@ ok('price sort ascending', order[0]<=order[1]);
 // search
 await page.goto(BASE+'/search', {waitUntil:'domcontentloaded'});
 await page.waitForTimeout(900);
-await page.fill('[data-search-input]','brass');
+await page.fill('[data-search-input]','برنج');
 await page.waitForTimeout(500);
 const results = await page.locator('[data-search-grid] .pcard').count();
-ok('search for "brass" returns results', results>0);
+ok('search for «برنج» returns results', results>0);
 await page.fill('[data-search-input]','zzzz');
 await page.waitForTimeout(400);
 ok('empty state shows', await page.isVisible('[data-search-empty]'));
@@ -78,7 +78,7 @@ await clickSel('[data-coupon-form] button[type="submit"]');
 await page.waitForTimeout(500);
 const total = await page.textContent('[data-sum-total]');
 const couponNote = await page.textContent('[data-coupon-note]');
-ok('coupon applies and total drops', couponNote.includes('applied') && total!==subtotal);
+ok('coupon applies and total drops', /اعمال/.test(couponNote) && total!==subtotal);
 
 // checkout flow
 await page.goto(BASE+'/checkout', {waitUntil:'domcontentloaded'});
@@ -95,9 +95,42 @@ ok('demo order success shown', await page.isVisible('[data-order-success]'));
 const cleared = await page.evaluate(()=>JSON.parse(localStorage.getItem('novara:cart:v1')||'[]').length);
 ok('cart cleared after demo order', cleared===0);
 
+
+// ---- 3D persistence down the page + RTL sanity ----
+await page.goto(BASE+'/', {waitUntil:'domcontentloaded'});
+await page.waitForTimeout(1600);
+const belowFoldFirst = await page.evaluate(()=>{
+  const g=document.querySelector('.gallery3d__stage canvas');
+  if(!g) return false;
+  return g.getBoundingClientRect().top > window.innerHeight*0.5 && g.width>0;
+});
+await page.evaluate(()=>document.querySelector('.gallery3d').scrollIntoView({block:'center'}));
+await page.waitForTimeout(1600);
+const canvases = await page.evaluate(()=>[...document.querySelectorAll('canvas')].filter(c=>c.width>0).length);
+ok('three 3D canvases live on the home page (hero + gallery + orb)', canvases>=3);
+const belowFold = await page.evaluate(()=>{
+  const g=document.querySelector('.gallery3d__stage canvas');
+  if(!g) return false;
+  const r=g.getBoundingClientRect();
+  return r.top > window.innerHeight*0.5 && g.width>0;
+});
+ok('gallery 3D canvas sits far below the hero', belowFoldFirst);
+const dir = await page.evaluate(()=>document.documentElement.getAttribute('dir'));
+ok('document is RTL Persian', dir==='rtl' && (await page.evaluate(()=>document.documentElement.lang))==='fa');
+const caption = await page.textContent('[data-carousel-name]').catch(()=>null);
+ok('3D carousel caption shows a Persian product name', !!caption && /[\u0600-\u06FF]/.test(caption));
+const names = new Set([caption]);
+for (let i=0;i<3;i++){
+  await page.evaluate(()=>document.querySelector('[data-carousel-next]').click());
+  await page.waitForTimeout(900);
+  names.add(await page.textContent('[data-carousel-name]'));
+}
+ok('carousel next button advances through objects', names.size>1);
+
 // mobile nav
+await page.close();
 const m = await ctx.newPage(); await m.setViewportSize({width:390,height:844});
-await m.goto(BASE+'/', {waitUntil:'domcontentloaded'});
+await m.goto(BASE+'/', {waitUntil:'domcontentloaded', timeout:60000});
 await m.waitForTimeout(900);
 await m.evaluate(()=>document.querySelector('[data-menu-toggle]').click());
 await m.waitForTimeout(700);

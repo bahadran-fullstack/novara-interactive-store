@@ -4,11 +4,11 @@ import { bySlug, products } from '../data/products';
 
 const pick = (slug: string) => bySlug(slug) ?? products[0]!;
 const tiles = [
-  { p: pick('lumen-arc-table-lamp'), cls: 'bento__item--hero', label: 'Object 01 — Lighting', big: true },
-  { p: pick('mono-sculptural-vase'), cls: 'bento__item--tall', label: 'Object 03 — Ceramics' },
-  { p: pick('pebble-portable-speaker'), cls: '', label: 'Object 08 — Objects' },
-  { p: pick('orbit-brass-candleholder'), cls: '', label: 'Object 10 — Objects' },
-  { p: pick('nimbus-wool-throw'), cls: 'bento__item--strip', label: 'Object 06 — Textiles' },
+  { p: pick('lumen-arc-table-lamp'), cls: 'bento__item--hero', label: 'شیء ۰۱ — روشنایی', big: true },
+  { p: pick('mono-sculptural-vase'), cls: 'bento__item--tall', label: 'شیء ۰۳ — سرامیک' },
+  { p: pick('pebble-portable-speaker'), cls: '', label: 'شیء ۰۸ — اشیاء' },
+  { p: pick('orbit-brass-candleholder'), cls: '', label: 'شیء ۱۰ — اشیاء' },
+  { p: pick('nimbus-wool-throw'), cls: 'bento__item--strip', label: 'شیء ۰۶ — منسوجات' },
 ];
 ---
 
@@ -16,12 +16,12 @@ const tiles = [
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow" data-reveal><span style="color:var(--coral)">01</span> — Curated</span>
-        <h2 class="display d2" data-split style="margin-top:14px">Five objects that hold a room together.</h2>
+        <span class="eyebrow" data-reveal><span style="color:var(--coral)">۰۱</span> — منتخب</span>
+        <h2 class="display d2" data-split style="margin-top:14px">پنج شیء که یک اتاق را سرِ پا نگه می‌دارند.</h2>
       </div>
       <p class="lede" data-reveal data-reveal-delay="120">
-        Chosen for how they behave in a real home rather than how they photograph. Move your cursor
-        across a tile — each one leans a little differently.
+        انتخاب‌شده بر اساس رفتارشان در یک خانه‌ی واقعی، نه بر اساس عکسشان. نشانگر را روی کاشی‌ها
+        حرکت بده — هر کدام کمی متفاوت کج می‌شود.
       </p>
     </div>
 
@@ -29,11 +29,11 @@ const tiles = [
       {tiles.map((tile, i) => (
         <a
           class={`bento__item ${tile.cls}`}
-          href={url(`/product/${tile.p.slug}`)}
+          href={url(`/product/${tile.p.slug}/`)}
           data-tilt={tile.big ? 3 : 6}
           data-reveal="true"
           data-reveal-delay={String(i * 90)}
-          data-cursor-label="Open"
+          data-cursor-label="باز کن"
         >
           <img
             src={url(tile.p.images.wide)}
@@ -50,8 +50,8 @@ const tiles = [
           </div>
           <div>
             <h3 class="bento__title">{tile.p.name}</h3>
-            <p class="mono" style="margin-top:8px;color:var(--ink-72)">{money(tile.p.price)}</p>
-            <span class="btn btn--ghost" style="margin-top:14px;display:inline-flex">Explore</span>
+            <p class="mono" style="margin-top:8px;color:var(--ink-72);font-size:12px">{money(tile.p.price)}</p>
+            <span class="btn btn--ghost" style="margin-top:14px;display:inline-flex">ببین</span>
           </div>
         </a>
       ))}

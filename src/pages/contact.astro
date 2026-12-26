@@ -5,48 +5,53 @@ import Icon from '../components/Icon.astro';
 import { url } from '../lib/paths';
 ---
 
-<BaseLayout page="contact" title="Contact — NOVARA" description="Write to the NOVARA studio in Lisbon, or visit the shopfront on Rua da Boavista.">
-  <PageHero eyebrow="Contact" title="Say hello to the studio." lede="A real person reads every message — usually within a working day. For orders, include your order number." crumbs={[{ label: 'Contact' }]} />
+<BaseLayout page="contact" title="تماس — نواره" description="به استودیوی نواره در لیسبون بنویسید، یا به مغازه‌ی خیابان بوآویستا سر بزنید.">
+  <PageHero
+    eyebrow="تماس"
+    title="به استودیو سلام کنید."
+    lede="هر پیام را یک آدم واقعی می‌خواند — معمولاً همان روزِ کاری. برای سفارش‌ها شماره‌ی سفارش را بنویسید."
+    crumbs={[{ label: 'تماس' }]}
+  />
 
   <section class="section--tight" style="padding-top:0">
     <div class="wrap contact-grid">
       <form class="contact-form" data-fake-submit novalidate>
         <div class="field-row field-row--2">
-          <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" placeholder="Ada Lovelace" /></div>
-          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" placeholder="you@email.com" /></div>
+          <div class="field"><label for="c-name">نام شما</label><input id="c-name" name="name" placeholder="نام و نام خانوادگی" /></div>
+          <div class="field"><label for="c-email">ایمیل</label><input id="c-email" name="email" type="email" placeholder="you@email.com" /></div>
         </div>
         <div class="field" style="margin-top:14px">
-          <label for="c-topic">Topic</label>
+          <label for="c-topic">موضوع</label>
           <select id="c-topic" name="topic">
-            <option>Product question</option>
-            <option>Order or shipping</option>
-            <option>Repair or spare part</option>
-            <option>Press &amp; wholesale</option>
-            <option>Something else</option>
+            <option>پرسش درباره‌ی محصول</option>
+            <option>سفارش یا ارسال</option>
+            <option>تعمیر یا قطعه‌ی یدکی</option>
+            <option>رسانه و عمده‌فروشی</option>
+            <option>چیز دیگری</option>
           </select>
         </div>
         <div class="field" style="margin-top:14px">
-          <label for="c-msg">Message</label>
-          <textarea id="c-msg" name="message" rows="6" placeholder="Tell us what you need…"></textarea>
+          <label for="c-msg">پیام</label>
+          <textarea id="c-msg" name="message" rows="6" placeholder="بگویید چه لازم دارید…"></textarea>
         </div>
         <div class="row" style="justify-content:space-between;margin-top:18px">
-          <p class="form-note" data-form-note>This is a demo form — nothing is sent.</p>
-          <button class="btn" type="submit" data-magnetic="12">Send message <span class="btn__arrow">→</span></button>
+          <p class="form-note" data-form-note>این فرم نمایشی است — چیزی فرستاده نمی‌شود.</p>
+          <button class="btn" type="submit" data-magnetic="12">فرستادنِ پیام <span class="btn__arrow">←</span></button>
         </div>
       </form>
 
       <aside class="contact-aside">
         <div class="summary" style="position:static">
-          <span class="eyebrow">Studio</span>
-          <p style="font-family:var(--font-display);font-size:1.35rem;line-height:1.25">Rua da Boavista 21<br />1200-066 Lisbon<br />Portugal</p>
+          <span class="eyebrow">استودیو</span>
+          <p style="font-family:var(--font-display);font-size:1.35rem;line-height:1.35">خیابان بوآویستا ۲۱<br />۱۲۰۰-۰۶۶ لیسبون<br />پرتغال</p>
           <div class="stack" style="gap:8px;margin-top:6px">
             <a class="link-u" href="mailto:studio@novara.studio">studio@novara.studio</a>
-            <span class="mono muted">+351 210 000 000</span>
+            <span class="mono muted" dir="ltr">+351 210 000 000</span>
           </div>
           <hr class="rule" />
           <div class="stack" style="gap:6px">
-            <span class="eyebrow"><Icon name="pin" size={13} /> Shopfront hours</span>
-            <p class="mono muted" style="font-size:11px;line-height:1.7">Thu–Sat · 11:00–19:00<br />Studio visits by appointment<br />Closed August</p>
+            <span class="eyebrow"><Icon name="pin" size={13} /> ساعتِ مغازه</span>
+            <p class="mono muted" style="font-size:11px;line-height:1.9">پنجشنبه تا شنبه · ۱۱ تا ۱۹<br />بازدید از استودیو با وقت قبلی<br />مرداد تعطیل</p>
           </div>
         </div>
 
@@ -60,7 +65,7 @@ import { url } from '../lib/paths';
             <circle cx="220" cy="130" r="7" fill="#e9542e" />
             <circle cx="220" cy="130" r="16" fill="none" stroke="#e9542e" stroke-opacity=".4" />
           </svg>
-          <span class="mono">38.7080° N, 9.1550° W</span>
+          <span class="mono" dir="ltr">38.7080° N, 9.1550° W</span>
         </div>
       </aside>
     </div>
@@ -70,15 +75,15 @@ import { url } from '../lib/paths';
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Before you write</span>
-          <h2 class="display d3" style="margin-top:10px">The three fastest answers</h2>
+          <span class="eyebrow">پیش از نوشتن</span>
+          <h2 class="display d3" style="margin-top:10px">سه جوابِ سریع‌تر</h2>
         </div>
-        <a class="link-u" href={url('/faq')}>All questions →</a>
+        <a class="link-u" href={url('/faq')}>همه‌ی پرسش‌ها ←</a>
       </div>
       <div class="faq">
-        <details><summary>When does my order ship?</summary><p>Within 2–3 working days, carbon-neutral. You will get a tracking link by email.</p></details>
-        <details><summary>Can I return an object?</summary><p>Yes — 30 days, in the original packaging, no questions asked beyond a short note about why.</p></details>
-        <details><summary>Do you repair?</summary><p>We stock spare parts for seven years and repair for free within the two-year guarantee.</p></details>
+        <details><summary>سفارشم کِی ارسال می‌شود؟</summary><p>در ۲ تا ۳ روزِ کاری، بدون کربن. لینکِ رهگیری با ایمیل برایتان می‌آید.</p></details>
+        <details><summary>می‌توانم شیئی را مرجوع کنم؟</summary><p>بله — ۳۰ روز، با بسته‌بندی اصلی، بدون بازجویی؛ فقط یک یادداشتِ کوتاه از دلیلش.</p></details>
+        <details><summary>تعمیر هم می‌کنید؟</summary><p>قطعات یدکی را هفت سال نگه می‌داریم و در دو سالِ ضمانت رایگان تعمیر می‌کنیم.</p></details>
       </div>
     </div>
   </section>

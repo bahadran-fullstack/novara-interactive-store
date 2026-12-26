@@ -1,0 +1,87 @@
+---
+import Icon from './Icon.astro';
+---
+
+<section class="gallery3d" data-tone="dark" data-dark id="gallery">
+  <div class="wrap gallery3d__head">
+    <div>
+      <span class="eyebrow eyebrow--light" data-reveal><span style="color:var(--coral)">۰۳</span> — گردش</span>
+      <h2 class="display d2" data-split style="color:var(--bone);margin-top:14px">
+        همه‌شان، در یک <em style="color:var(--coral);font-style:normal">گردش</em>.
+      </h2>
+    </div>
+    <p class="lede" data-reveal style="color:rgba(241,235,226,.66);max-width:38ch">
+      ده شیء روی یک حلقه‌ی واقعاً سه‌بعدی ایستاده‌اند. با نشانگر بکش، با اسکرول بچرخان،
+      یا روی هر شیء بزن تا به صفحه‌اش بروی — بازتاب‌شان هم با آن‌ها می‌گردد.
+    </p>
+  </div>
+
+  <div class="gallery3d__stage">
+    <div class="gallery3d__canvas" data-carousel-canvas aria-label="گالری سه‌بعدی محصولات"></div>
+
+    <div class="gallery3d__nav">
+      <button class="gallery3d__btn" type="button" data-carousel-next aria-label="شیء بعدی">
+        <Icon name="arrowLeft" size={16} />
+      </button>
+      <button class="gallery3d__btn" type="button" data-carousel-prev aria-label="شیء قبلی">
+        <Icon name="arrowRight" size={16} />
+      </button>
+    </div>
+
+  </div>
+
+  <div class="wrap">
+    <p class="gallery3d__hint mono">بکش تا بچرخد · کلیک تا باز شود</p>
+    <div class="gallery3d__caption" data-carousel-caption>
+      <span class="gallery3d__index mono" data-carousel-index>۰۱ / ۱۰</span>
+      <a class="gallery3d__name" data-carousel-name href="#gallery">—</a>
+      <span class="gallery3d__price mono" data-carousel-price></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { catalog } from '../scripts/store';
+  import { initCarouselScene, type CarouselHandle } from '../scripts/three/carousel-scene';
+
+  const stage = document.querySelector<HTMLElement>('[data-carousel-canvas]');
+  const nameEl = document.querySelector<HTMLAnchorElement>('[data-carousel-name]');
+  const priceEl = document.querySelector<HTMLElement>('[data-carousel-price]');
+  const indexEl = document.querySelector<HTMLElement>('[data-carousel-index]');
+  const total = catalog().length;
+  const fa = (n: number): string => new Intl.NumberFormat('fa-IR').format(n);
+  const pad = (n: number): string => fa(n).padStart(2, '۰');
+
+  if (stage) {
+    const items = catalog().map((p) => ({
+      image: p.image,
+      name: p.name,
+      href: p.href,
+      price: p.price,
+    }));
+
+    let handle: CarouselHandle | null = null;
+    let current = 0;
+
+    handle = initCarouselScene(stage, items, (index) => {
+      const item = items[index];
+      current = index;
+      if (!item) return;
+      if (nameEl) {
+        nameEl.textContent = item.name;
+        nameEl.href = item.href;
+      }
+      if (priceEl) priceEl.textContent = `${fa(item.price)} تومان`;
+      if (indexEl) indexEl.textContent = `${pad(index + 1)} / ${fa(total)}`;
+    });
+
+    document.querySelector('[data-carousel-next]')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      handle?.goTo((current + 1) % Math.max(items.length, 1));
+    });
+    document.querySelector('[data-carousel-prev]')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      handle?.goTo((current - 1 + items.length) % Math.max(items.length, 1));
+    });
+  }
+</script>

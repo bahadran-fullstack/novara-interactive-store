@@ -4,18 +4,18 @@ import { url } from '../lib/paths';
 import { categories, products } from '../data/products';
 
 const counts = (slug: string) => products.filter((p) => p.category === slug).length;
+const fa = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
 ---
 
 <section class="section" id="collections" data-tone="light">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow" data-reveal><span style="color:var(--coral)">03</span> — Collections</span>
-        <h2 class="display d2" data-split style="margin-top:14px">Four families, one palette.</h2>
+        <span class="eyebrow" data-reveal><span style="color:var(--coral)">۰۴</span> — مجموعه‌ها</span>
+        <h2 class="display d2" data-split style="margin-top:14px">چهار خانواده، یک پالت.</h2>
       </div>
       <p class="lede" data-reveal data-reveal-delay="100">
-        Scroll sideways — the rail is pinned, so the page moves through the collections rather than
-        past them.
+        افقی اسکرول کن — ریل ثابت می‌شود تا صفحه از میان مجموعه‌ها بگذرد، نه از رویشان.
       </p>
     </div>
   </div>
@@ -23,7 +23,7 @@ const counts = (slug: string) => products.filter((p) => p.category === slug).len
   <div class="rail" data-rail>
     <div class="rail__track" data-rail-track>
       {categories.map((cat) => (
-        <a class="col-card" href={url(`/shop?category=${cat.slug}`)} data-cursor-label="Browse">
+        <a class="col-card" href={url(`/shop/?category=${cat.slug}`)} data-cursor-label="بگرد">
           <img
             src={url(cat.cover)}
             alt={cat.name}
@@ -33,21 +33,21 @@ const counts = (slug: string) => products.filter((p) => p.category === slug).len
             decoding="async"
           />
           <div class="col-card__top">
-            <span>{cat.index} — Collection</span>
-            <span>{counts(cat.slug)} objects</span>
+            <span>{cat.index} — مجموعه</span>
+            <span>{fa(counts(cat.slug))} شیء</span>
           </div>
           <div>
             <h3>{cat.name}</h3>
             <p>{cat.blurb}</p>
-            <span class="col-card__cta">Browse <Icon name="arrowRight" size={14} /></span>
+            <span class="col-card__cta">دیدن <Icon name="arrowLeft" size={14} /></span>
           </div>
         </a>
       ))}
       <div class="col-card" style="display:grid;place-content:center;background:var(--void);color:var(--bone);text-align:center">
         <div>
-          <span class="eyebrow eyebrow--light">The whole catalogue</span>
-          <h3 style="margin-top:10px">Ten objects,<br />no filler.</h3>
-          <a class="btn btn--light" href={url('/shop')} style="margin-top:18px" data-magnetic="12">Shop all</a>
+          <span class="eyebrow eyebrow--light">تمامِ کاتالوگ</span>
+          <h3 style="margin-top:10px">ده شیء،<br />هیچ پُرکننده‌ای.</h3>
+          <a class="btn btn--light" href={url('/shop/')} style="margin-top:18px" data-magnetic="12">همه را ببین</a>
         </div>
       </div>
     </div>

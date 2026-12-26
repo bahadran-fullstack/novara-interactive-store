@@ -18,28 +18,31 @@ if (!product) {
 }
 
 const gallery = [
-  { src: product.images.main, label: 'Full view' },
-  { src: product.images.detail, label: 'Detail' },
-  { src: product.images.wide, label: 'In situ' },
+  { src: product.images.main, label: 'نمای کامل' },
+  { src: product.images.detail, label: 'جزئیات' },
+  { src: product.images.wide, label: 'در فضا' },
 ];
+const fa = (n: number): string => new Intl.NumberFormat('fa-IR').format(n);
+const faCode = new Intl.NumberFormat('fa-IR', { minimumIntegerDigits: 2 });
+const productNo = faCode.format(Number(product.id.replace('nv-', '')) || 1);
 const alsoLike = related(product, 4);
 const cat = categoryName(product.category);
 ---
 
 <BaseLayout
   page="product"
-  title={`${product.name} — ${product.tagline} | NOVARA`}
+  title={`${product.name} — ${product.tagline} | نواره`}
   description={product.description}
   ogType="product"
 >
   <section class="wrap" style="padding-top:calc(var(--header-h) + 18px)">
-    <nav class="page-hero__crumbs" aria-label="Breadcrumb" style="margin-bottom:6px">
-      <a href={url('/')}>Home</a>
-      <Icon name="arrowRight" size={11} />
-      <a href={url('/shop')}>Shop</a>
-      <Icon name="arrowRight" size={11} />
+    <nav class="page-hero__crumbs" aria-label="مسیر صفحه" style="margin-bottom:6px">
+      <a href={url('/')}>خانه</a>
+      <Icon name="arrowLeft" size={11} />
+      <a href={url('/shop')}>فروشگاه</a>
+      <Icon name="arrowLeft" size={11} />
       <a href={url(`/shop?category=${product.category}`)}>{cat}</a>
-      <Icon name="arrowRight" size={11} />
+      <Icon name="arrowLeft" size={11} />
       <span style="color:var(--ink)">{product.name}</span>
     </nav>
   </section>
@@ -78,7 +81,7 @@ const cat = categoryName(product.category);
 
     <div class="pdp__info">
       <div class="row" style="justify-content:space-between">
-        <span class="eyebrow"><span style="color:var(--coral)">{product.id.replace('nv-', '')}</span> — {cat}</span>
+        <span class="eyebrow"><span style="color:var(--coral)">{productNo}</span> — {cat}</span>
         {product.badge && <span class="tag">{product.badge}</span>}
       </div>
 
@@ -90,21 +93,21 @@ const cat = categoryName(product.category);
       <div class="pdp__price">
         {money(product.price)}
         {product.compareAt && <s>{money(product.compareAt)}</s>}
-        {product.compareAt && <span class="tag" style="color:var(--coral);border-color:rgba(233,84,46,.4)">Save {money(product.compareAt - product.price)}</span>}
+        {product.compareAt && <span class="tag" style="color:var(--coral);border-color:rgba(233,84,46,.4)">{money(product.compareAt - product.price)} صرفه‌جویی</span>}
       </div>
 
       <div class="pdp__rating">
         <span class="stars" aria-hidden="true">
           {Array.from({ length: 5 }).map(() => <svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5z" /></svg>)}
         </span>
-        <span>{product.rating} · {product.reviews} reviews</span>
+        <span>{fa(product.reviews)} نظر ثبت‌شده — امتیاز {fa(product.rating)} از ۵</span>
       </div>
 
       <p class="lede" style="max-width:52ch">{product.description}</p>
 
       <div>
         <span class="eyebrow" style="display:block;margin-bottom:10px">
-          Colour — <span data-color-name>{product.colors[0]?.name}</span>
+          رنگ — <span data-color-name>{product.colors[0]?.name}</span>
         </span>
         <div class="swatches" data-pdp-colors>
           {product.colors.map((c, i) => (
@@ -114,7 +117,7 @@ const cat = categoryName(product.category);
               style={`background:${c.hex}`}
               data-hex={c.hex}
               data-name={c.name}
-              aria-label={`Colour ${c.name}`}
+              aria-label={`رنگ ${c.name}`}
               aria-pressed={i === 0 ? 'true' : 'false'}
             ></button>
           ))}
@@ -123,9 +126,9 @@ const cat = categoryName(product.category);
 
       <div class="row" style="gap:10px;align-items:center">
         <div class="qty" style="margin:0">
-          <button type="button" data-pdp-qty="-1" aria-label="Decrease">−</button>
-          <span data-pdp-qty-value>1</span>
-          <button type="button" data-pdp-qty="1" aria-label="Increase">+</button>
+          <button type="button" data-pdp-qty="-1" aria-label="کم‌کردن">−</button>
+          <span data-pdp-qty-value>۱</span>
+          <button type="button" data-pdp-qty="1" aria-label="افزودن">+</button>
         </div>
         <button
           class="btn btn--coral"
@@ -135,44 +138,44 @@ const cat = categoryName(product.category);
           data-magnetic="12"
           style="flex:1"
         >
-          Add to bag — {money(product.price)}
+          افزودن به سبد — {money(product.price)}
         </button>
       </div>
 
       <div class="row" style="gap:8px">
         <button class="btn btn--ghost" type="button" data-wish={product.id} style="flex:1">
-          <Icon name="heart" size={14} /> Wishlist
+          <Icon name="heart" size={14} /> علاقه‌مندی
         </button>
         <button class="btn btn--ghost" type="button" data-compare={product.id} style="flex:1">
-          <Icon name="compare" size={14} /> Compare
+          <Icon name="compare" size={14} /> مقایسه
         </button>
       </div>
 
       <div class="row mono muted" style="gap:16px;flex-wrap:wrap">
-        <span style="display:flex;align-items:center;gap:6px"><Icon name="truck" size={14} /> Ships in 2–3 days</span>
-        <span style="display:flex;align-items:center;gap:6px"><Icon name="refresh" size={14} /> 30-day returns</span>
-        <span style="display:flex;align-items:center;gap:6px"><Icon name="shield" size={14} /> 2-year guarantee</span>
+        <span style="display:flex;align-items:center;gap:6px"><Icon name="truck" size={14} /> ارسال در ۲ تا ۳ روز</span>
+        <span style="display:flex;align-items:center;gap:6px"><Icon name="refresh" size={14} /> مرجوعی ۳۰ روزه</span>
+        <span style="display:flex;align-items:center;gap:6px"><Icon name="shield" size={14} /> ضمانت دو ساله</span>
       </div>
 
       <div class="accordion">
         <details open>
-          <summary>Why we make it</summary>
+          <summary>چرا می‌سازیمش</summary>
           <div class="accordion__body">
             <ul>{product.highlights.map((h) => <li>{h}</li>)}</ul>
           </div>
         </details>
         <details>
-          <summary>Dimensions &amp; material</summary>
+          <summary>اندازه و جنس</summary>
           <div class="accordion__body">
             <ul>{product.specs.map((s) => <li><strong style="font-weight:500">{s.label}:</strong>&nbsp;{s.value}</li>)}</ul>
             <ul>{product.materials.map((m) => <li>{m}</li>)}</ul>
           </div>
         </details>
         <details>
-          <summary>Care &amp; shipping</summary>
+          <summary>نگهداری و ارسال</summary>
           <div class="accordion__body">
-            <p>Wipe with a soft, dry cloth. Avoid abrasive cleaners. Carbon-neutral shipping is free over $250; returns accepted within 30 days in the original packaging.</p>
-            <p class="mono muted">Demo store — no real payment is ever taken.</p>
+            <p>با پارچه‌ی نرم و خشک پاک کنید و از شوینده‌های ساینده دوری کنید. ارسالِ بدون‌کربن بالای ۴ میلیون تومان رایگان است و مرجوعی تا ۳۰ روز با بسته‌بندی اصلی پذیرفته می‌شود.</p>
+            <p class="mono muted">فروشگاه نمایشی — هیچ پرداخت واقعی انجام نمی‌شود.</p>
           </div>
         </details>
       </div>
@@ -183,10 +186,10 @@ const cat = categoryName(product.category);
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Also consider</span>
-          <h2 class="display d3" style="margin-top:10px">Pairs well with</h2>
+          <span class="eyebrow">در همین اتاق</span>
+          <h2 class="display d3" style="margin-top:10px">با این‌ها خوب می‌نشیند</h2>
         </div>
-        <a class="link-u" href={url('/shop')}>All objects →</a>
+        <a class="link-u" href={url('/shop')}>همه‌ی اشیا ←</a>
       </div>
       <div class="grid-products">
         {alsoLike.map((p, i) => <ProductCard product={p} index={i} />)}
@@ -253,7 +256,7 @@ const cat = categoryName(product.category);
   document.querySelectorAll<HTMLElement>('[data-pdp-qty]').forEach((btn) => {
     btn.addEventListener('click', () => {
       qty = Math.min(9, Math.max(1, qty + Number(btn.dataset.pdpQty)));
-      if (qtyValue) qtyValue.textContent = String(qty);
+      if (qtyValue) qtyValue.textContent = new Intl.NumberFormat('fa-IR').format(qty);
     });
   });
 
@@ -263,7 +266,7 @@ const cat = categoryName(product.category);
     e.stopPropagation();
     const id = addBtn.dataset.id!;
     addToCart(id, qty, selectedColor);
-    shell.NOVARA?.toast(`${findItem(id)?.name ?? 'Object'} added — ${selectedColor}`);
+    shell.NOVARA?.toast(`${findItem(id)?.name ?? 'شیء'} به سبد افزوده شد — ${selectedColor}`);
     shell.NOVARA?.openDrawer();
   });
 </script>

@@ -5,8 +5,13 @@ import Newsletter from '../components/Newsletter.astro';
 import { url } from '../lib/paths';
 ---
 
-<BaseLayout page="wishlist" title="Wishlist — NOVARA" description="The objects you have saved for later.">
-  <PageHero eyebrow="Saved" title="Your wishlist." lede="Everything you tapped the heart on. Stored in this browser, kept between visits." crumbs={[{ label: 'Wishlist' }]} />
+<BaseLayout page="wishlist" title="علاقه‌مندی‌ها — نواره" description="اشیایی که برای بعد ذخیره کرده‌اید.">
+  <PageHero
+    eyebrow="ذخیره‌شده"
+    title="علاقه‌مندی‌های شما."
+    lede="هر چیزی که قلبش را زده‌اید. در همین مرورگر می‌ماند و بین بازدیدها فراموش نمی‌شود."
+    crumbs={[{ label: 'علاقه‌مندی‌ها' }]}
+  />
 
   <section class="section--tight">
     <div class="wrap">
@@ -14,10 +19,12 @@ import { url } from '../lib/paths';
       <div class="grid-products" data-wish-grid></div>
 
       <div class="empty-state" data-wish-empty style="display:none">
-        <span class="eyebrow">Nothing saved</span>
-        <h3 class="display">No hearts yet.</h3>
-        <p class="muted" style="max-width:34ch">Tap the heart on any object and it will wait for you here.</p>
-        <a class="btn" href={url('/shop')}>Browse the collection</a>
+        <span class="eyebrow">خالی است</span>
+        <h3 class="display">هنوز قلبی نزده‌اید.</h3>
+        <p class="muted" style="max-width:34ch">
+          روی قلبِ هر شیء بزنید تا همین‌جا منتظر شما بماند.
+        </p>
+        <a class="btn" href={url('/shop')}>دیدنِ مجموعه</a>
       </div>
     </div>
   </section>
@@ -26,7 +33,7 @@ import { url } from '../lib/paths';
 </BaseLayout>
 
 <script>
-  import { catalog, getWishlist, money, subscribe } from '../scripts/store';
+  import { catalog, getWishlist, money, num, subscribe } from '../scripts/store';
 
   const grid = document.querySelector<HTMLElement>('[data-wish-grid]');
   const empty = document.querySelector<HTMLElement>('[data-wish-empty]');
@@ -36,12 +43,12 @@ import { url } from '../lib/paths';
   const card = (p: (typeof items)[number]): string => `
     <article class="pcard" data-tilt="5">
       <div class="pcard__media" data-tilt-inner>
-        <a href="${p.href}" data-cursor-label="View"><img src="${p.image}" alt="${p.name}" width="760" height="950" loading="lazy" decoding="async" /></a>
-        <button class="pcard__fav is-on" type="button" data-wish="${p.id}" aria-pressed="true" aria-label="Remove ${p.name}">
+        <a href="${p.href}" data-cursor-label="ببین"><img src="${p.image}" alt="${p.name}" width="760" height="950" loading="lazy" decoding="async" /></a>
+        <button class="pcard__fav is-on" type="button" data-wish="${p.id}" aria-pressed="true" aria-label="حذف ${p.name}">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>
         </button>
         <div class="pcard__quick">
-          <button class="btn" type="button" data-add-to-cart="${p.id}">Add to bag</button>
+          <button class="btn" type="button" data-add-to-cart="${p.id}">افزودن به سبد</button>
         </div>
       </div>
       <div class="pcard__meta">
@@ -58,7 +65,7 @@ import { url } from '../lib/paths';
     const saved = items.filter((p) => ids.includes(p.id));
     if (grid) grid.innerHTML = saved.map(card).join('');
     if (empty) empty.style.display = saved.length ? 'none' : 'grid';
-    if (label) label.textContent = saved.length ? `${saved.length} saved object${saved.length === 1 ? '' : 's'}` : '';
+    if (label) label.textContent = saved.length ? `${num(saved.length)} شیء ذخیره‌شده` : '';
   }
 
   render();

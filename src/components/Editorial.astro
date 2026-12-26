@@ -18,17 +18,16 @@ const driftImages = [
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow" data-reveal><span style="color:var(--coral)">06</span> — Editorial</span>
-        <h2 class="display d2" data-split style="margin-top:14px">Notes from the studio floor.</h2>
+        <span class="eyebrow" data-reveal><span style="color:var(--coral)">۰۷</span> — مجله</span>
+        <h2 class="display d2" data-split style="margin-top:14px">یادداشت‌هایی از کفِ کارگاه.</h2>
       </div>
       <p class="lede" data-reveal data-reveal-delay="100">
-        Craft, care and the occasional argument about a rim thickness. Written by the people who
-        make the objects.
+        صناعت، نگهداری، و بحثِ همیشگی درباره‌ی ضخامتِ لبه. نوشته‌ی همان‌هایی که می‌سازند.
       </p>
     </div>
 
     <div class="editorial__mosaic">
-      <a class="ed-card ed-card--big" href={url(`/journal/${featured.slug}`)} data-reveal="mask" data-cursor-label="Read">
+      <a class="ed-card ed-card--big" href={url(`/journal/${featured.slug}/`)} data-reveal="mask" data-cursor-label="بخوان">
         <img src={url(featured.cover)} alt={featured.title} width="1400" height="1750" loading="lazy" decoding="async" style="aspect-ratio:4/5" />
         <div class="ed-card__body">
           <span class="post-meta" style="color:rgba(252,250,246,.7)">{featured.category} · {formatDate(featured.date)}</span>
@@ -37,7 +36,7 @@ const driftImages = [
         </div>
       </a>
       {rest.map((post, i) => (
-        <a class={`ed-card ${i === 0 ? 'ed-card--small' : ''}`} href={url(`/journal/${post.slug}`)} data-reveal="mask" data-reveal-delay={String(i * 120)}>
+        <a class={`ed-card ${i === 0 ? 'ed-card--small' : ''}`} href={url(`/journal/${post.slug}/`)} data-reveal="mask" data-reveal-delay={String(i * 120)}>
           <img src={url(post.cover)} alt={post.title} width="1200" height="1500" loading="lazy" decoding="async" style={i === 0 ? 'aspect-ratio:3/4' : 'aspect-ratio:16/11'} />
           <div class="ed-card__body">
             <span class="post-meta" style="color:rgba(252,250,246,.7)">{post.category} · {post.readTime}</span>

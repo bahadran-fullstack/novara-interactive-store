@@ -9,7 +9,7 @@ export interface Props {
   reveal?: boolean;
 }
 const { product, index = 0, reveal = true } = Astro.props;
-const href = url(`/product/${product.slug}`);
+const href = url(`/product/${product.slug}/`);
 ---
 
 <article
@@ -24,7 +24,7 @@ const href = url(`/product/${product.slug}`);
   data-reveal-delay={String(index * 60)}
 >
   <div class="pcard__media" data-tilt-inner>
-    <a href={href} data-cursor-label="View" aria-label={`${product.name} — ${money(product.price)}`}>
+    <a href={href} data-cursor-label="ببین" aria-label={`${product.name} — ${money(product.price)}`}>
       <img
         src={url(product.images.card)}
         alt={product.name}
@@ -37,20 +37,20 @@ const href = url(`/product/${product.slug}`);
     </a>
     <div class="pcard__badges">
       {product.badge && <span class="pcard__badge">{product.badge}</span>}
-      {product.compareAt && <span class="pcard__badge pcard__badge--sale">Sale</span>}
+      {product.compareAt && <span class="pcard__badge pcard__badge--sale">تخفیف</span>}
     </div>
     <button
       class="pcard__fav"
       type="button"
       data-wish={product.id}
       aria-pressed="false"
-      aria-label={`Save ${product.name} to wishlist`}
+      aria-label={`ذخیره‌ی ${product.name} در علاقه‌مندی‌ها`}
     >
       <Icon name="heart" size={15} />
     </button>
     <div class="pcard__quick">
-      <button class="btn" type="button" data-add-to-cart={product.id}>Add to bag</button>
-      <button class="btn" type="button" data-quick-view={product.id} aria-label="Quick view">Quick view</button>
+      <button class="btn" type="button" data-add-to-cart={product.id}>افزودن به سبد</button>
+      <button class="btn" type="button" data-quick-view={product.id} aria-label="نمای سریع">نمای سریع</button>
     </div>
   </div>
 

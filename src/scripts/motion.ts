@@ -10,6 +10,9 @@ gsap.registerPlugin(ScrollTrigger);
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const fa = (n: number): string => new Intl.NumberFormat('fa-IR').format(n);
+const faPad = (n: number): string => fa(n).padStart(2, '۰');
+
 function heroIntro(): void {
   const hero = document.querySelector('[data-hero]');
   if (!hero) return;
@@ -133,7 +136,7 @@ function storyChapters(): void {
   const setActive = (index: number): void => {
     images.forEach((img, i) => img.classList.toggle('is-active', i === index));
     chapters.forEach((ch, i) => ch.classList.toggle('is-active', i === index));
-    if (counter) counter.textContent = `0${index + 1} / 0${chapters.length}`;
+    if (counter) counter.textContent = `${faPad(index + 1)} / ${faPad(chapters.length)}`;
   };
   setActive(0);
 
@@ -233,7 +236,7 @@ function counters(): void {
     const target = Number(el.dataset.count || 0);
     const suffix = el.dataset.countSuffix ?? '';
     if (reduce) {
-      el.textContent = `${target}${suffix}`;
+      el.textContent = `${fa(target)}${suffix}`;
       return;
     }
     const state = { value: 0 };
@@ -243,7 +246,7 @@ function counters(): void {
       ease: 'power2.out',
       scrollTrigger: { trigger: el, start: 'top 88%' },
       onUpdate: () => {
-        el.textContent = `${Math.round(state.value)}${suffix}`;
+        el.textContent = `${fa(Math.round(state.value))}${suffix}`;
       },
     });
   });

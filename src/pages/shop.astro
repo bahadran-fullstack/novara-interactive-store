@@ -7,18 +7,20 @@ import Newsletter from '../components/Newsletter.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import { categories, products } from '../data/products';
 import { url } from '../lib/paths';
+
+const fa = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
 ---
 
 <BaseLayout
   page="shop"
-  title="Shop all objects — NOVARA"
-  description="The complete NOVARA catalogue: lighting, ceramics and glass, textiles and objects. Ten pieces, made in small runs."
+  title="همه‌ی اشیا — نواره"
+  description="کاتالوگ کامل نواره: روشنایی، سرامیک و شیشه، پارچه و اشیا. ده قطعه، در تیراژِ کوچک."
 >
   <PageHero
-    eyebrow="The catalogue"
-    title="Ten objects, no filler."
-    lede="Filter by family, sort by price, and add straight to the bag. Nothing here is filler — if it did not earn its place, it did not ship."
-    crumbs={[{ label: 'Shop' }]}
+    eyebrow="کاتالوگ"
+    title="ده شیء، بدون پرکننده."
+    lede="بر اساس خانواده فیلتر کنید، بر اساس قیمت مرتب کنید و مستقیم به سبد بریزید. هیچ‌چیز این‌جا پرکننده نیست — هرچه جای خودش را به دست نیاورد، ساخته نشد."
+    crumbs={[{ label: 'فروشگاه' }]}
   />
 
   <div class="wrap">
@@ -37,19 +39,29 @@ import { url } from '../lib/paths';
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Families</span>
-          <h2 class="display d2" data-split style="margin-top:12px">Or start from a feeling.</h2>
+          <span class="eyebrow">خانواده‌ها</span>
+          <h2 class="display d2" data-split style="margin-top:12px">یا از یک حال‌وهوا شروع کنید.</h2>
         </div>
-        <p class="lede">Each family is small on purpose — three or four pieces that were designed to be in the same room.</p>
+        <p class="lede">
+          هر خانواده عمداً کوچک است — سه یا چهار قطعه که برای بودن در یک اتاق طراحی شده‌اند.
+        </p>
       </div>
       <div class="grid-products" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
         {categories.map((c) => (
-          <a class="col-card" href={url(`/shop?category=${c.slug}`)} style="width:100%;aspect-ratio:4/5" data-cursor-label="Browse">
+          <a
+            class="col-card"
+            href={url(`/shop?category=${c.slug}`)}
+            style="width:100%;aspect-ratio:4/5"
+            data-cursor-label="ببین"
+          >
             <img src={url(c.cover)} alt={c.name} width="1200" height="1500" loading="lazy" decoding="async" />
-            <div class="col-card__top"><span>{c.index}</span><span>{products.filter((p) => p.category === c.slug).length} objects</span></div>
+            <div class="col-card__top">
+              <span>{c.index}</span>
+              <span>{fa(products.filter((p) => p.category === c.slug).length)} شیء</span>
+            </div>
             <div>
               <h3>{c.name}</h3>
-              <span class="col-card__cta">Browse →</span>
+              <span class="col-card__cta">گشتن ←</span>
             </div>
           </a>
         ))}

@@ -4,31 +4,32 @@ import { url } from '../lib/paths';
 import { categories, products } from '../data/products';
 
 const list = products;
+const fa = (n: number) => new Intl.NumberFormat('fa-IR').format(n);
 ---
 
 <section class="section bg-deep" data-tone="light" id="bestsellers">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <span class="eyebrow" data-reveal><span style="color:var(--coral)">05</span> — The collection</span>
-        <h2 class="display d2" data-split style="margin-top:14px">Everything we make, right now.</h2>
+        <span class="eyebrow" data-reveal><span style="color:var(--coral)">۰۶</span> — همه‌ی اشیا</span>
+        <h2 class="display d2" data-split style="margin-top:14px">هرچه می‌سازیم، همین حالا.</h2>
       </div>
       <p class="lede" data-reveal>
-        Filter by family. Every card tilts under your cursor, every bag button really adds to the
-        bag, and everything survives a refresh.
+        بر اساس خانواده فیلتر کن. هر کارت زیر نشانگرت کج می‌شود، هر دکمه واقعاً به سبد اضافه
+        می‌کند و همه‌چیز بعد از رفرش می‌ماند.
       </p>
     </div>
 
     <div class="shopbar" style="position:static;background:none;padding-block-end:20px;margin-bottom:26px">
       <div class="chip-row" data-filter-tabs>
-        <button class="chip is-active" data-filter="all" type="button">All <span class="muted">({list.length})</span></button>
+        <button class="chip is-active" data-filter="all" type="button">همه <span class="muted">({fa(list.length)})</span></button>
         {categories.map((c) => (
           <button class="chip" data-filter={c.slug} type="button">
-            {c.name} <span class="muted">({list.filter((p) => p.category === c.slug).length})</span>
+            {c.name} <span class="muted">({fa(list.filter((p) => p.category === c.slug).length)})</span>
           </button>
         ))}
       </div>
-      <a class="link-u" href={url('/shop')}>Full catalogue →</a>
+      <a class="link-u" href={url('/shop/')}>کاتالوگ کامل ←</a>
     </div>
 
     <div class="grid-products" data-filter-grid>

@@ -7,7 +7,7 @@ export interface Props {
   icon?: string;
 }
 const {
-  items = ['Free shipping over $250', 'Hand-finished in small batches', '30-day returns', 'New objects monthly'],
+  items = ['ارسال رایگان بالای ۴ میلیون تومان', 'ساخت دست‌ساز در تیراژ کم', '۳۰ روز مهلت بازگشت', 'ماهی یک شیء تازه'],
   variant = 'coral',
   speed = 70,
   icon = 'sparkle',
@@ -22,7 +22,7 @@ const loop = [...items, ...items];
         {loop.map((item) => (
           <span>
             {item}
-            <Icon name={icon} size={14} stroke={1} />
+            <Icon name={icon} size={13} stroke={1} />
           </span>
         ))}
       </div>

@@ -3,25 +3,25 @@ import { url } from '../lib/paths';
 
 const chapters = [
   {
-    index: '01',
-    title: 'We buy less, and we keep it longer.',
-    body: 'NOVARA began as a reaction to the twelve-object shelf: a rule that if something cannot justify the space it occupies, it does not ship.',
+    index: '۰۱',
+    title: 'کمتر می‌خریم، بیشتر نگه می‌داریم.',
+    body: 'نُوارا از دلِ اعتراض به «قفسه‌ی دوازده‌شیئی» بیرون آمد: قاعده‌ای که می‌گوید اگر چیزی نتواند فضایی که می‌گیرد را توجیه کند، ساخته نمی‌شود.',
     img: 'images/editorial/story-ceramic.webp',
-    alt: 'Hand-thrown stoneware vase in studio light',
+    alt: 'گلدان سفالی دست‌ساز در نور استودیو',
   },
   {
-    index: '02',
-    title: 'Materials that age instead of wearing out.',
-    body: 'Unglazed ceramic, unlacquered brass, undyed wool. All three change with touch — which is exactly the point of living with an object.',
+    index: '۰۲',
+    title: 'موادی که به‌جای فرسودن، پیر می‌شوند.',
+    body: 'سرامیک بی‌لعاب، برنج بی‌لاک، پشم رنگ‌نشده. هر سه با لمس تغییر می‌کنند — و این دقیقاً همان دلیلِ زندگی‌کردن با یک شیء است.',
     img: 'images/editorial/story-textile.webp',
-    alt: 'Folded undyed wool throw',
+    alt: 'پتوی پشمی رنگ‌نشده‌ی تاشده',
   },
   {
-    index: '03',
-    title: 'Made in small runs, by people we know.',
-    body: 'A ceramics barn outside Lisbon, a mill in the Borders, a metal shop in Porto. We visit every partner twice a year and pay before production.',
+    index: '۰۳',
+    title: 'تیراژ کم، با آدم‌هایی که می‌شناسیم.',
+    body: 'یک انبارِ سفال در حومه‌ی لیسبون، یک کارگاه بافندگی در مرزِ اسکاتلند، یک کارگاه فلز در پورتو. سالی دو بار به دیدن هر شریک می‌رویم و پیش از تولید پرداخت می‌کنیم.',
     img: 'images/editorial/editorial-light.webp',
-    alt: 'Brass candleholder in warm light',
+    alt: 'شمعدان برنجی در نور گرم',
   },
 ];
 ---
@@ -30,13 +30,13 @@ const chapters = [
   <div class="wrap">
     <div class="section-head" style="margin-bottom:clamp(24px,4vw,48px)">
       <div>
-        <span class="eyebrow eyebrow--light"><span style="color:var(--coral)">02</span> — Brand story</span>
+        <span class="eyebrow eyebrow--light"><span style="color:var(--coral)">۰۲</span> — داستان برند</span>
         <h2 class="display d2" data-split style="margin-top:14px;color:var(--bone)">
-          Slow made, quietly kept.
+          آهسته ساخته، آرام نگه داشته.
         </h2>
       </div>
       <p class="lede" style="color:rgba(241,235,226,.66)" data-reveal>
-        Scroll through three chapters — the image follows the story, not the other way around.
+        سه فصل را اسکرول کن — تصویر دنبالِ روایت می‌آید، نه برعکس.
       </p>
     </div>
 
@@ -54,35 +54,35 @@ const chapters = [
             data-story-img
           />
         ))}
-        <span class="story__media-count" data-story-count>01 / 03</span>
+        <span class="story__media-count" data-story-count>۰۱ / ۰۳</span>
       </div>
 
       <div>
         {chapters.map((c) => (
           <article class="story__chapter" data-story-chapter>
-            <span class="eyebrow eyebrow--light story__index">{c.index} — Chapter</span>
+            <span class="eyebrow eyebrow--light story__index">{c.index} — فصل</span>
             <h3>{c.title}</h3>
             <p>{c.body}</p>
-            {c.index === '03' && (
+            {c.index === '۰۳' && (
               <div class="story__stats">
                 <div class="story__stat">
-                  <strong data-count="10">10</strong>
-                  <span>Objects in total</span>
+                  <strong data-count="10">۱۰</strong>
+                  <span>شیء در کاتالوگ</span>
                 </div>
                 <div class="story__stat">
-                  <strong data-count="4">4</strong>
-                  <span>Studio partners</span>
+                  <strong data-count="4">۴</strong>
+                  <span>شریک ساخت</span>
                 </div>
                 <div class="story__stat">
-                  <strong data-count="6" data-count-suffix=" wks">6 wks</strong>
-                  <span>Average lead time</span>
+                  <strong data-count="6" data-count-suffix=" هفته">۶ هفته</strong>
+                  <span>میانگین زمان تولید</span>
                 </div>
               </div>
             )}
           </article>
         ))}
-        <a class="btn btn--light" href={url('/about')} data-magnetic="14" style="margin-top:20px">
-          Read the full story <span class="btn__arrow">→</span>
+        <a class="btn btn--light" href={url('/about/')} data-magnetic="14" style="margin-top:20px">
+          خواندنِ کاملِ داستان <span class="btn__arrow">←</span>
         </a>
       </div>
     </div>

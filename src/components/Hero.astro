@@ -5,49 +5,49 @@ import { products } from '../data/products';
 const heroProduct = products.find((p) => p.slug === 'lumen-arc-table-lamp') ?? products[0]!;
 ---
 
-<section class="hero" data-hero data-dark aria-label="NOVARA introduction">
+<section class="hero" data-hero data-dark aria-label="معرفی نُوارا">
   <div class="hero__gl" data-hero-canvas></div>
   <div class="hero__gl-fallback" style="display:none"></div>
   <div class="hero__glow" aria-hidden="true"></div>
 
   <div class="wrap hero__inner" data-hero-content>
     <div class="hero__top" data-hero-fade>
-      <span class="eyebrow eyebrow--light">Est. 2026 — Lisbon &amp; Copenhagen</span>
+      <span class="eyebrow eyebrow--light">تأسیس ۱۴۰۰ — لیسبون و کپنهاگ</span>
       <span class="hero__meta" data-hero-fade>
-        <span>Ten objects</span>
+        <span>ده شیء</span>
         <span aria-hidden="true">✳</span>
-        <span>Four families</span>
+        <span>چهار خانواده</span>
       </span>
     </div>
 
     <h1 class="hero__title">
-      <span class="line" style="display:block;overflow:hidden"><span style="display:block">Objects</span></span>
-      <span class="line" style="display:block;overflow:hidden"><span style="display:block">for slow <em>living</em></span></span>
+      <span class="line" style="display:block;overflow:hidden"><span style="display:block">اشیائی برای</span></span>
+      <span class="line" style="display:block;overflow:hidden"><span style="display:block">زندگیِ <em>آهسته</em></span></span>
     </h1>
 
     <div class="hero__bottom">
       <p class="hero__copy" data-hero-fade>
-        A small, deliberate catalogue of sculptural lighting, hand-thrown ceramics and undyed
-        textiles. Made to be used daily, kept for years, and never in the way.
+        کاتالوگی کوچک و سنجیده از روشناییِ مجسمه‌گون، سرامیکِ دست‌ساز و منسوجاتِ رنگ‌نشده.
+        ساخته‌شده برای استفاده‌ی روزمره، نگه‌داشتن برای سال‌ها، و هرگز سدِ راه نبودن.
       </p>
 
       <div class="hero__actions" data-hero-fade>
-        <a class="btn btn--light" href={url('/shop')} data-magnetic="14">
-          Shop the collection <span class="btn__arrow">→</span>
+        <a class="btn btn--light" href={url('/shop/')} data-magnetic="14">
+          دیدن مجموعه <span class="btn__arrow">←</span>
         </a>
-        <a class="btn" href={url('/about')} style="border:1px solid rgba(241,235,226,.34);background:transparent;color:var(--bone)" data-magnetic="10">
-          Our philosophy
+        <a class="btn" href={url('/about/')} style="border:1px solid rgba(241,235,226,.34);background:transparent;color:var(--bone)" data-magnetic="10">
+          فلسفه‌ی ما
         </a>
       </div>
 
       <div class="hero__meta" data-hero-fade style="flex-direction:column;align-items:flex-start;gap:6px">
-        <a class="link-u" href={url(`/product/${heroProduct.slug}`)}>Featured — {heroProduct.name}</a>
-        <span class="num">{money(heroProduct.price)} · free shipping over $250</span>
+        <a class="link-u" href={url(`/product/${heroProduct.slug}/`)}>برگزیده — {heroProduct.name}</a>
+        <span class="num" style="white-space:nowrap">{money(heroProduct.price)}</span>
       </div>
     </div>
   </div>
 
-  <a class="hero__float" href={url(`/product/${heroProduct.slug}`)} data-tilt="9">
+  <a class="hero__float" href={url(`/product/${heroProduct.slug}/`)} data-tilt="9">
     <div class="hero__card" data-tilt-inner>
       <img
         src={url(heroProduct.images.card)}
@@ -57,17 +57,12 @@ const heroProduct = products.find((p) => p.slug === 'lumen-arc-table-lamp') ?? p
         loading="eager"
         decoding="async"
       />
-      <small>Object 01 — {heroProduct.tagline}</small>
-      <strong>{heroProduct.name}</strong>
+      <small>شیء ۰۱ — {heroProduct.tagline}</small>
+      <strong style="font-family:var(--font-display)">{heroProduct.name}</strong>
     </div>
   </a>
 
-  <span class="hero__side" aria-hidden="true">Scroll to explore the collection ✳</span>
-
-  <div class="hero__scroll" aria-hidden="true">
-    <i></i>
-    <span>Scroll</span>
-  </div>
+  <span class="hero__side" aria-hidden="true">برای دیدنِ مجموعه اسکرول کن ✳</span>
 </section>
 
 <script>

@@ -5,8 +5,8 @@ import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import { products, categoryName } from '../data/products';
 import { base, url } from '../lib/paths';
-import serifNormal from '../fonts/instrument-serif-normal-400.woff2?url';
-import interTight from '../fonts/inter-tight-normal-300.woff2?url';
+import estedadArabic from '../fonts/estedad-arabic-var.woff2?url';
+import vazirmatnArabic from '../fonts/vazirmatn-arabic-var.woff2?url';
 
 export interface Props {
   title?: string;
@@ -19,8 +19,8 @@ export interface Props {
 }
 
 const {
-  title = 'NOVARA — Objects for slow living',
-  description = 'NOVARA is a small studio store of ten considered objects: sculptural lighting, hand-thrown ceramics, undyed textiles and honest electronics.',
+  title = 'نواره — اشیایی برای زندگیِ آرام',
+  description = 'نواره فروشگاهِ یک استودیوی کوچک است: ده شیء سنجیده — روشناییِ مجسمه‌وار، سرامیکِ چرخ‌کاری‌شده، پارچه‌ی رنگ‌نشده و الکترونیکِ صادق.',
   headerTheme = 'light',
   preloader = false,
   page = 'inner',
@@ -53,16 +53,19 @@ const clientCatalog = products.map((p) => ({
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Store',
-  name: 'NOVARA',
+  name: 'نواره',
+  alternateName: 'NOVARA',
   description,
   url: canonical,
   image: url('images/editorial/story-textile.webp'),
-  priceRange: '$89–$289',
+  priceRange: '۱٬۲۸۰٬۰۰۰ – ۹٬۸۰۰٬۰۰۰ تومان',
+  inLanguage: 'fa-IR',
+  currenciesAccepted: 'IRR',
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -81,8 +84,8 @@ const jsonLd = {
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
-    <link rel="preload" href={serifNormal} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interTight} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={estedadArabic} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={vazirmatnArabic} as="font" type="font/woff2" crossorigin />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>
@@ -107,24 +110,25 @@ const jsonLd = {
       preloader && (
         <div class="preloader" data-preloader aria-hidden="true">
           <div class="preloader__inner">
-            <div class="preloader__mark"><span>NOVARA</span></div>
+            <div class="preloader__mark"><span class="latin">NOVARA</span></div>
             <div class="preloader__bar"><i data-preloader-bar></i></div>
-            <div class="preloader__pct" data-preloader-pct>0%</div>
+            <div class="preloader__pct" data-preloader-pct>۰٪</div>
           </div>
         </div>
       )
     }
 
+    <a class="skip" href="#main">رفتن به محتوای اصلی</a>
     <Header />
     <main id="main"><slot /></main>
     <Footer />
 
     <div class="scrim" data-scrim></div>
 
-    <aside class="drawer" data-drawer aria-label="Shopping bag" aria-hidden="true">
+    <aside class="drawer" data-drawer aria-label="سبد خرید" aria-hidden="true">
       <div class="drawer__head">
-        <h3>Your bag</h3>
-        <button class="icon-btn" type="button" data-drawer-close aria-label="Close bag">
+        <h3>سبدِ شما</h3>
+        <button class="icon-btn" type="button" data-drawer-close aria-label="بستن سبد">
           <Icon name="close" size={16} />
         </button>
       </div>
@@ -132,9 +136,9 @@ const jsonLd = {
       <div class="drawer__foot" data-drawer-foot></div>
     </aside>
 
-    <div class="modal" data-modal role="dialog" aria-modal="true" aria-label="Quick view">
+    <div class="modal" data-modal role="dialog" aria-modal="true" aria-label="نمای سریع">
       <div class="modal__panel">
-        <button class="modal__close" type="button" data-modal-close aria-label="Close">
+        <button class="modal__close" type="button" data-modal-close aria-label="بستن">
           <Icon name="close" size={15} />
         </button>
         <div data-modal-content style="display:contents"></div>

@@ -3,24 +3,24 @@ import Icon from './Icon.astro';
 import { url } from '../lib/paths';
 
 const shop = [
-  { label: 'All objects', href: url('/shop') },
-  { label: 'Lighting', href: url('/shop?category=lighting') },
-  { label: 'Ceramics & Glass', href: url('/shop?category=ceramics') },
-  { label: 'Textiles', href: url('/shop?category=textiles') },
-  { label: 'Objects', href: url('/shop?category=objects') },
+  { label: 'همه‌ی اشیاء', href: url('/shop/') },
+  { label: 'روشنایی', href: url('/shop/?category=lighting') },
+  { label: 'سرامیک و شیشه', href: url('/shop/?category=ceramics') },
+  { label: 'منسوجات', href: url('/shop/?category=textiles') },
+  { label: 'اشیاء', href: url('/shop/?category=objects') },
 ];
 const studio = [
-  { label: 'About NOVARA', href: url('/about') },
-  { label: 'Journal', href: url('/journal') },
-  { label: 'Contact', href: url('/contact') },
-  { label: 'FAQ', href: url('/faq') },
+  { label: 'درباره‌ی نُوارا', href: url('/about/') },
+  { label: 'مجله', href: url('/journal/') },
+  { label: 'تماس', href: url('/contact/') },
+  { label: 'پرسش‌های متداول', href: url('/faq/') },
 ];
 const service = [
-  { label: 'Cart', href: url('/cart') },
-  { label: 'Wishlist', href: url('/wishlist') },
-  { label: 'Compare', href: url('/compare') },
-  { label: 'Shipping & Returns', href: url('/legal#shipping') },
-  { label: 'Privacy', href: url('/legal#privacy') },
+  { label: 'سبد خرید', href: url('/cart/') },
+  { label: 'علاقه‌مندی‌ها', href: url('/wishlist/') },
+  { label: 'مقایسه', href: url('/compare/') },
+  { label: 'ارسال و بازگشت', href: url('/legal/#shipping') },
+  { label: 'حریم خصوصی', href: url('/legal/#privacy') },
 ];
 ---
 
@@ -35,48 +35,47 @@ const service = [
           NOVARA
         </a>
         <p style="max-width:30ch;color:rgba(241,235,226,.6);font-size:13.5px;margin-top:14px">
-          Objects for slow living. Ten pieces, four families, one palette borrowed from stone, brass
-          and undyed wool.
+          اشیائی برای زندگیِ آهسته. ده قطعه، چهار خانواده، یک پالت وام‌گرفته از سنگ، برنج و پشمِ رنگ‌نشده.
         </p>
         <div class="footer__socials" style="margin-top:18px">
-          <a href="https://instagram.com" aria-label="Instagram" rel="noopener"><Icon name="instagram" size={15} /></a>
-          <a href="https://pinterest.com" aria-label="Pinterest" rel="noopener"><Icon name="pinterest" size={15} /></a>
-          <a href="https://x.com" aria-label="X" rel="noopener"><Icon name="x" size={15} /></a>
+          <a href="https://instagram.com" aria-label="اینستاگرام" rel="noopener"><Icon name="instagram" size={15} /></a>
+          <a href="https://pinterest.com" aria-label="پینترست" rel="noopener"><Icon name="pinterest" size={15} /></a>
+          <a href="https://x.com" aria-label="ایکس" rel="noopener"><Icon name="x" size={15} /></a>
         </div>
       </div>
 
       <div>
-        <h4>Shop</h4>
+        <h4>فروشگاه</h4>
         <div class="footer__links">
           {shop.map((l) => <a href={l.href}>{l.label}</a>)}
         </div>
       </div>
 
       <div>
-        <h4>Studio</h4>
+        <h4>استودیو</h4>
         <div class="footer__links">
           {studio.map((l) => <a href={l.href}>{l.label}</a>)}
         </div>
       </div>
 
       <div>
-        <h4>Service</h4>
+        <h4>خدمات</h4>
         <div class="footer__links">
           {service.map((l) => <a href={l.href}>{l.label}</a>)}
         </div>
       </div>
 
       <div>
-        <h4>Letters from the studio</h4>
+        <h4>نامه‌های استودیو</h4>
         <form class="nl-form" data-newsletter novalidate>
-          <input type="email" name="email" placeholder="your@email.com" aria-label="Email address" required />
-          <button type="submit" class="icon-btn" aria-label="Subscribe" data-magnetic="10">
-            <Icon name="arrowRight" size={16} />
+          <input type="email" name="email" placeholder="ایمیل شما" aria-label="ایمیل" required />
+          <button type="submit" class="icon-btn" aria-label="عضویت" data-magnetic="10">
+            <Icon name="arrowLeft" size={16} />
           </button>
         </form>
-        <p class="nl-note">One letter a month. No noise.</p>
+        <p class="nl-note">ماهی یک نامه. بی‌هیاهو.</p>
         <p style="font-size:12px;color:rgba(241,235,226,.4);margin-top:16px">
-          Lisbon · Copenhagen<br />Studio visits by appointment
+          لیسبون · کپنهاگ<br />بازدید از استودیو با هماهنگی قبلی
         </p>
       </div>
     </div>
@@ -84,9 +83,9 @@ const service = [
     <div class="footer__wordmark" aria-hidden="true">NOVARA</div>
 
     <div class="footer__bottom">
-      <span>© <span data-year>2026</span> NOVARA — a demo storefront, not a real shop</span>
-      <span>Built with Astro · three.js · GSAP</span>
-      <a class="link-u" href={url('/legal')}>Terms &amp; privacy</a>
+      <span>© <span data-year>۱۴۰۵</span> نُوارا — یک ویترین نمایشی، نه فروشگاه واقعی</span>
+      <span>ساخته‌شده با Astro · three.js · GSAP</span>
+      <a class="link-u" href={url('/legal/')}>قواعد و حریم خصوصی</a>
     </div>
   </div>
 </footer>

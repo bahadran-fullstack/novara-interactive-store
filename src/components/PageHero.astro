@@ -24,11 +24,11 @@ const { eyebrow, title, lede, crumbs = [], align = 'left', tone = 'bone' } = Ast
   <div class="wrap">
     {
       crumbs.length > 0 && (
-        <nav class="page-hero__crumbs" aria-label="Breadcrumb" style={align === 'center' ? 'justify-content:center' : ''}>
-          <a href={url('/')}>Home</a>
+        <nav class="page-hero__crumbs" aria-label="مسیر صفحه" style={align === 'center' ? 'justify-content:center' : ''}>
+          <a href={url('/')}>خانه</a>
           {crumbs.map((c) => (
             <>
-              <Icon name="arrowRight" size={11} />
+              <Icon name="arrowLeft" size={11} />
               {c.href ? <a href={c.href}>{c.label}</a> : <span style="color:var(--ink)">{c.label}</span>}
             </>
           ))}

@@ -6,56 +6,61 @@ import { url } from '../lib/paths';
 import { products } from '../data/products';
 ---
 
-<BaseLayout page="account" title="Your account — NOVARA" description="A demonstration account area: saved addresses, order history and wishlist count.">
-  <PageHero eyebrow="Account — demonstration" title="Hello, friend." lede="A demo account area. Everything below is stored in your browser only." crumbs={[{ label: 'Account' }]} />
+<BaseLayout page="account" title="حسابِ شما — نواره" description="ناحیه‌ی حسابِ نمایشی: نشانی‌ها، تاریخچه‌ی سفارش و شمار علاقه‌مندی‌ها.">
+  <PageHero
+    eyebrow="حساب — نمایشی"
+    title="سلام، رفیق."
+    lede="یک ناحیه‌ی حسابِ نمایشی. هر چه پایین می‌بینید فقط در مرورگر خودتان ذخیره شده است."
+    crumbs={[{ label: 'حساب' }]}
+  />
 
   <section class="section--tight" style="padding-top:0">
     <div class="wrap">
       <div class="account-grid">
         <aside class="summary" style="position:static">
           <div class="stack" style="gap:6px">
-            <span class="eyebrow">Signed in as</span>
-            <strong data-account-name style="font-family:var(--font-display);font-size:1.4rem;font-weight:400">Guest</strong>
-            <span class="mono muted" data-account-email>not signed in</span>
+            <span class="eyebrow">وارد شده به‌عنوان</span>
+            <strong data-account-name style="font-family:var(--font-display);font-size:1.4rem;font-weight:400">مهمان</strong>
+            <span class="mono muted" data-account-email>وارد نشده‌اید</span>
           </div>
           <hr class="rule" />
           <div class="footer__links">
-            <a href={url('/account')}>Overview</a>
-            <a href={url('/wishlist')}>Wishlist <span class="muted">(<span data-wish-count>0</span>)</span></a>
-            <a href={url('/cart')}>Bag</a>
-            <a href={url('/compare')}>Compare</a>
-            <a href={url('/login')}>Switch account</a>
+            <a href={url('/account')}>نمای کلی</a>
+            <a href={url('/wishlist')}>علاقه‌مندی‌ها <span class="muted">(<span data-wish-count>۰</span>)</span></a>
+            <a href={url('/cart')}>سبد</a>
+            <a href={url('/compare')}>مقایسه</a>
+            <a href={url('/login')}>تعویض حساب</a>
           </div>
-          <button class="btn btn--ghost btn--block" type="button" data-sign-out>Sign out</button>
+          <button class="btn btn--ghost btn--block" type="button" data-sign-out>خروج</button>
         </aside>
 
         <div class="stack" style="gap:clamp(20px,3vw,36px)">
           <div class="stat-row">
-            <div><strong data-wish-count>0</strong><span>Saved objects</span></div>
-            <div><strong data-cart-count>0</strong><span>Items in bag</span></div>
-            <div><strong data-order-count>0</strong><span>Demo orders</span></div>
+            <div><strong data-wish-count>۰</strong><span>شیء ذخیره‌شده</span></div>
+            <div><strong data-cart-count>۰</strong><span>قلم در سبد</span></div>
+            <div><strong data-order-count>۰</strong><span>سفارشِ نمایشی</span></div>
           </div>
 
           <section class="stack" style="gap:14px">
-            <span class="eyebrow">Order history</span>
+            <span class="eyebrow">تاریخچه‌ی سفارش</span>
             <div data-orders class="stack" style="gap:10px"></div>
           </section>
 
           <section class="stack" style="gap:14px">
-            <span class="eyebrow">Default address</span>
+            <span class="eyebrow">نشانیِ پیش‌فرض</span>
             <div class="summary" style="position:static">
-              <p class="mono muted">Rua da Boavista 21<br />1200-066 Lisbon<br />Portugal</p>
-              <p class="form-note">Demo data — edit it on the checkout page instead.</p>
+              <p class="mono muted" style="line-height:1.9">خیابان بوآویستا ۲۱<br />۱۲۰۰-۰۶۶ لیسبون<br />پرتغال</p>
+              <p class="form-note">داده‌ی نمایشی — به‌جایش در صفحه‌ی تسویه‌حساب تغییرش دهید.</p>
             </div>
           </section>
 
           <section class="stack" style="gap:14px">
-            <span class="eyebrow">Pick up where you left off</span>
+            <span class="eyebrow">از همان‌جا که بودید</span>
             <div class="row" style="gap:10px;flex-wrap:wrap">
               {products.slice(0, 3).map((p) => (
                 <a class="chip" href={url(`/product/${p.slug}`)}>{p.name}</a>
               ))}
-              <a class="chip" href={url('/shop')}>All objects</a>
+              <a class="chip" href={url('/shop')}>همه‌ی اشیا</a>
             </div>
           </section>
         </div>
@@ -100,7 +105,7 @@ import { products } from '../data/products';
 </style>
 
 <script>
-  import { money } from '../scripts/store';
+  import { money, num } from '../scripts/store';
 
   try {
     const user = JSON.parse(localStorage.getItem('novara:user') ?? 'null') as { name: string; email: string } | null;
@@ -124,19 +129,19 @@ import { products } from '../data/products';
 
   const list = document.querySelector<HTMLElement>('[data-orders]');
   const count = document.querySelector<HTMLElement>('[data-order-count]');
-  if (count) count.textContent = String(orders.length);
+  if (count) count.textContent = num(orders.length);
   if (list) {
     list.innerHTML = orders.length
       ? orders
           .map(
             (o) => `<div class="summary__row" style="border:1px solid var(--line);border-radius:10px;padding:12px 14px">
               <span class="mono">${o.id}</span>
-              <span class="mono muted">${new Date(o.date).toLocaleDateString('en-GB')}</span>
+              <span class="mono muted">${new Date(o.date).toLocaleDateString('fa-IR')}</span>
               <span class="mono">${money(o.total)}</span>
             </div>`,
           )
           .join('')
-      : `<p class="muted" style="font-size:14px">No demo orders yet — place one from the checkout page and it will appear here.</p>`;
+      : `<p class="muted" style="font-size:14px">هنوز سفارشِ نمایشی ندارید — از صفحه‌ی تسویه‌حساب یکی ثبت کنید تا همین‌جا ظاهر شود.</p>`;
   }
 
   document.querySelector('[data-sign-out]')?.addEventListener('click', () => {

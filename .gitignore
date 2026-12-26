@@ -14,3 +14,10 @@ secshot.mjs
 walk.mjs
 .DS_Store
 *.log
+dbg*.mjs
+shot2.mjs
+shot3.mjs
+shot4.mjs
+es.css
+vz.css
+preview/

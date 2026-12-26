@@ -8,20 +8,25 @@ import { url, formatDate } from '../../lib/paths';
 const [lead, ...rest] = posts;
 ---
 
-<BaseLayout page="journal" title="Journal — NOVARA" description="Notes on craft, care and living with fewer, better objects.">
-  <PageHero eyebrow="Journal" title="Notes from the studio floor." lede="Craft, care and the occasional argument about rim thickness. Written by the people who make the objects." crumbs={[{ label: 'Journal' }]} />
+<BaseLayout page="journal" title="مجله — نواره" description="یادداشت‌هایی درباره‌ی ساخت، نگهداری و زندگی با اشیای کمتر و بهتر.">
+  <PageHero
+    eyebrow="مجله"
+    title="یادداشت‌هایی از کفِ کارگاه."
+    lede="درباره‌ی ساخت، نگهداری و بحث‌های گاه‌به‌گاه سر ضخامتِ لبه. نوشته‌ی همان کسانی که اشیا را می‌سازند."
+    crumbs={[{ label: 'مجله' }]}
+  />
 
   <section class="wrap" style="padding-bottom:clamp(30px,5vw,70px)">
-    <a class="post-lead" href={url(`/journal/${lead!.slug}`)} data-cursor-label="Read">
+    <a class="post-lead" href={url(`/journal/${lead!.slug}`)} data-cursor-label="بخوان">
       <div class="post-lead__media">
         <img src={url(lead!.cover)} alt={lead!.title} width="1400" height="1750" loading="eager" decoding="async" />
       </div>
       <div class="post-lead__body">
-        <span class="eyebrow"><span style="color:var(--coral)">Featured</span> — {lead!.category}</span>
+        <span class="eyebrow"><span style="color:var(--coral)">ویژه</span> — {lead!.category}</span>
         <h2 class="display d2">{lead!.title}</h2>
         <p class="lede">{lead!.excerpt}</p>
         <span class="post-meta">{formatDate(lead!.date)} · {lead!.readTime} · {lead!.author}</span>
-        <span class="link-u">Read the piece →</span>
+        <span class="link-u">متن را بخوانید ←</span>
       </div>
     </a>
   </section>
@@ -37,7 +42,7 @@ const [lead, ...rest] = posts;
             <span class="post-meta">{post.category} · {post.readTime}</span>
             <h3>{post.title}</h3>
             <p class="muted" style="font-size:14px">{post.excerpt}</p>
-            <span class="link-u">Read →</span>
+            <span class="link-u">بخوانید ←</span>
           </a>
         ))}
       </div>

@@ -4,29 +4,36 @@ import PageHero from '../components/PageHero.astro';
 import { url } from '../lib/paths';
 ---
 
-<BaseLayout page="compare" title="Compare objects — NOVARA" description="Compare NOVARA objects side by side: price, material, dimensions and rating.">
-  <PageHero eyebrow="Compare" title="Side by side." lede="Up to four objects at a time. Everything you add from a card or a product page lands here." crumbs={[{ label: 'Compare' }]} />
+<BaseLayout page="compare" title="مقایسه‌ی اشیا — نواره" description="اشیای نواره را کنار هم بگذارید: قیمت، جنس، اندازه و امتیاز.">
+  <PageHero
+    eyebrow="مقایسه"
+    title="کنارِ هم."
+    lede="تا چهار شیء در یک زمان. هر چیزی که از کارت یا صفحه‌ی محصول اضافه کنید، همین‌جا می‌نشیند."
+    crumbs={[{ label: 'مقایسه' }]}
+  />
 
   <section class="section--tight">
     <div class="wrap">
       <div class="row" style="justify-content:space-between;margin-bottom:18px">
         <span class="results-count" data-compare-label></span>
-        <button class="link-u" type="button" data-compare-clear>Clear all</button>
+        <button class="link-u" type="button" data-compare-clear>پاک کردن همه</button>
       </div>
       <div class="compare-scroll" data-compare-wrap></div>
 
       <div class="empty-state" data-compare-empty style="display:none">
-        <span class="eyebrow">Nothing to compare</span>
-        <h3 class="display">Pick two objects.</h3>
-        <p class="muted" style="max-width:36ch">Use the compare button on any product card — three or four side by side is where it gets interesting.</p>
-        <a class="btn" href={url('/shop')}>Browse the collection</a>
+        <span class="eyebrow">چیزی برای مقایسه نیست</span>
+        <h3 class="display">دو شیء انتخاب کنید.</h3>
+        <p class="muted" style="max-width:36ch">
+          دکمه‌ی مقایسه روی هر کارت محصول را بزنید — با سه یا چهار شیء کنارِ هم است که ماجرا جالب می‌شود.
+        </p>
+        <a class="btn" href={url('/shop')}>دیدنِ مجموعه</a>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  import { catalog, clearCompare, getCompare, money, subscribe } from '../scripts/store';
+  import { catalog, clearCompare, getCompare, money, num, subscribe } from '../scripts/store';
 
   const wrap = document.querySelector<HTMLElement>('[data-compare-wrap]');
   const empty = document.querySelector<HTMLElement>('[data-compare-empty]');
@@ -36,7 +43,7 @@ import { url } from '../lib/paths';
   function render(): void {
     const ids = getCompare();
     const picked = items.filter((p) => ids.includes(p.id));
-    if (label) label.textContent = picked.length ? `${picked.length} of 4 selected` : '';
+    if (label) label.textContent = picked.length ? `${num(picked.length)} از ۴ انتخاب شده` : '';
     if (empty) empty.style.display = picked.length ? 'none' : 'grid';
     if (!wrap) return;
     if (!picked.length) {
@@ -45,13 +52,13 @@ import { url } from '../lib/paths';
     }
 
     const rows: [string, (p: (typeof items)[number]) => string][] = [
-      ['Price', (p) => money(p.price)],
-      ['Family', (p) => p.category],
-      ['Materials', (p) => p.materials.join(', ')],
-      ['Highlight', (p) => p.highlights[0] ?? '—'],
-      ['Colours', (p) => p.colors.map((c) => c.name).join(', ')],
-      ['Rating', (p) => `${p.rating} (${p.reviews})`],
-      ['Stock', (p) => (p.stock > 10 ? 'In stock' : p.stock > 0 ? `Low — ${p.stock} left` : 'Sold out')],
+      ['قیمت', (p) => money(p.price)],
+      ['خانواده', (p) => p.category],
+      ['جنس', (p) => p.materials.join('، ')],
+      ['ویژگی', (p) => p.highlights[0] ?? '—'],
+      ['رنگ‌ها', (p) => p.colors.map((c) => c.name).join('، ')],
+      ['امتیاز', (p) => `${num(p.rating)} (${num(p.reviews)})`],
+      ['موجودی', (p) => (p.stock > 10 ? 'موجود' : p.stock > 0 ? `کم — ${num(p.stock)} عدد` : 'تمام شده')],
     ];
 
     wrap.innerHTML = `
@@ -59,7 +66,7 @@ import { url } from '../lib/paths';
         <div>
           <div class="compare-cell compare-cell--head"></div>
           ${rows.map(([name]) => `<div class="compare-cell compare-cell--label">${name}</div>`).join('')}
-          <div class="compare-cell compare-cell--label">Action</div>
+          <div class="compare-cell compare-cell--label">کار</div>
         </div>
         ${picked
           .map(
@@ -70,10 +77,10 @@ import { url } from '../lib/paths';
                 <img src="${p.image}" alt="${p.name}" width="200" height="250" style="width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px" loading="lazy" />
               </a>
               <a class="pcard__name" href="${p.href}" style="display:block;margin-top:10px">${p.name}</a>
-              <button type="button" class="line-item__remove" data-compare="${p.id}">Remove</button>
+              <button type="button" class="line-item__remove" data-compare="${p.id}">حذف</button>
             </div>
             ${rows.map(([, fn]) => `<div class="compare-cell">${fn(p)}</div>`).join('')}
-            <div class="compare-cell"><button class="btn btn--coral" type="button" data-add-to-cart="${p.id}">Add to bag</button></div>
+            <div class="compare-cell"><button class="btn btn--coral" type="button" data-add-to-cart="${p.id}">افزودن به سبد</button></div>
           </div>`,
           )
           .join('')}

@@ -3,70 +3,66 @@ import Icon from './Icon.astro';
 import { url } from '../lib/paths';
 
 const nav = [
-  { label: 'Shop', href: url('/shop') },
-  { label: 'Collections', href: url('/shop#collections') },
-  { label: 'Journal', href: url('/journal') },
-  { label: 'About', href: url('/about') },
-  { label: 'Contact', href: url('/contact') },
+  { label: 'فروشگاه', href: url('/shop/') },
+  { label: 'مجموعه‌ها', href: url('/shop/') },
+  { label: 'مجله', href: url('/journal/') },
+  { label: 'درباره ما', href: url('/about/') },
+  { label: 'تماس', href: url('/contact/') },
 ];
 const current = Astro.url.pathname;
 ---
 
 <header class="site-header" data-header>
   <div class="wrap">
-    <a class="brand" href={url('/')} aria-label="NOVARA — home">
+    <a class="brand" href={url('/')} aria-label="نُوارا — خانه">
       <svg class="brand__mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 1.6l1.9 7 6.9 1.8-6.3 3.4 1.6 7-5.8-4.5-6.4 3.4 2.9-6.7L1.6 9.4l7.1-.9L12 1.6z"></path>
       </svg>
       NOVARA
     </a>
 
-    <nav class="nav" aria-label="Primary">
+    <nav class="nav" aria-label="ناوبری اصلی">
       {nav.map((item) => (
-        <a
-          href={item.href}
-          aria-current={current === item.href.replace(/^.*\/novara-interactive-store/, '') ? 'page' : undefined}
-        >
+        <a href={item.href} aria-current={current.startsWith(item.href.replace(/^.*\/novara-interactive-store/, '')) && item.href.length > 0 && current !== '/' ? 'page' : undefined}>
           {item.label}
         </a>
       ))}
     </nav>
 
     <div class="header-tools">
-      <a class="icon-btn" href={url('/search')} aria-label="Search" data-cursor-label="Search">
+      <a class="icon-btn" href={url('/search/')} aria-label="جست‌وجو" data-cursor-label="جست‌وجو">
         <Icon name="search" />
       </a>
-      <a class="icon-btn" href={url('/wishlist')} aria-label="Wishlist">
+      <a class="icon-btn" href={url('/wishlist/')} aria-label="علاقه‌مندی‌ها">
         <Icon name="heart" />
-        <span class="icon-btn__badge" data-wish-count>0</span>
+        <span class="icon-btn__badge" data-wish-count>۰</span>
       </a>
-      <a class="icon-btn" href={url('/account')} aria-label="Account">
+      <a class="icon-btn" href={url('/account/')} aria-label="حساب کاربری">
         <Icon name="user" />
       </a>
-      <button class="icon-btn" type="button" data-drawer-open aria-label="Open bag">
+      <button class="icon-btn" type="button" data-drawer-open aria-label="باز کردن سبد">
         <Icon name="bag" />
-        <span class="icon-btn__badge" data-cart-count>0</span>
+        <span class="icon-btn__badge" data-cart-count>۰</span>
       </button>
-      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="Menu">
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="منو">
         <Icon name="menu" />
       </button>
     </div>
   </div>
 </header>
 
-<div class="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+<div class="mobile-nav" data-mobile-nav aria-label="ناوبری موبایل">
   <div></div>
   <nav class="mobile-nav__list">
     {nav.map((item) => (
       <a href={item.href}>{item.label}</a>
     ))}
-    <a href={url('/journal')}>Journal</a>
   </nav>
   <div class="mobile-nav__foot">
-    <a href={url('/search')}>Search</a>
-    <a href={url('/wishlist')}>Wishlist</a>
-    <a href={url('/compare')}>Compare</a>
-    <a href={url('/login')}>Sign in</a>
-    <a href={url('/faq')}>FAQ</a>
+    <a href={url('/search/')}>جست‌وجو</a>
+    <a href={url('/wishlist/')}>علاقه‌مندی</a>
+    <a href={url('/compare/')}>مقایسه</a>
+    <a href={url('/cart/')}>سبد</a>
+    <a href={url('/faq/')}>پرسش‌ها</a>
   </div>
 </div>

@@ -4,29 +4,41 @@ import Icon from '../components/Icon.astro';
 import { url } from '../lib/paths';
 ---
 
-<BaseLayout page="auth" headerTheme="light" title="Sign in — NOVARA" description="A demonstration sign-in for the NOVARA storefront.">
+<BaseLayout page="auth" headerTheme="light" title="ورود — نواره" description="ورود نمایشی به فروشگاه نواره.">
   <section class="auth">
     <div class="wrap">
       <div class="auth__card">
-        <span class="eyebrow">Account — demonstration</span>
-        <h1 class="display d3" style="margin:0">Welcome back.</h1>
-        <p class="muted" style="font-size:14px">No password is ever stored. Signing in only creates a name in this browser so the account page has something to show.</p>
+        <span class="eyebrow">حساب — نمایشی</span>
+        <h1 class="display d3" style="margin:0">خوش آمدید.</h1>
+        <p class="muted" style="font-size:14px">
+          هیچ رمزی ذخیره نمی‌شود. ورود فقط یک نام در همین مرورگر می‌سازد تا صفحه‌ی حساب
+          چیزی برای نشان دادن داشته باشد.
+        </p>
 
         <div class="tabs" data-auth-tabs>
-          <button class="is-active" type="button" data-tab="signin">Sign in</button>
-          <button type="button" data-tab="signup">Create account</button>
+          <button class="is-active" type="button" data-tab="signin">ورود</button>
+          <button type="button" data-tab="signup">ساخت حساب</button>
         </div>
 
         <form data-auth-form novalidate>
-          <div class="field"><label for="name" data-name-label style="display:none">Name</label><input id="name" name="name" placeholder="Your name" data-name-field style="display:none" /></div>
-          <div class="field" style="margin-top:12px"><label for="auth-email">Email</label><input id="auth-email" type="email" name="email" placeholder="you@email.com" required /></div>
-          <div class="field" style="margin-top:12px"><label for="auth-pass">Password</label><input id="auth-pass" type="password" name="password" placeholder="••••••••" /></div>
-          <button class="btn btn--block" type="submit" style="margin-top:18px" data-magnetic="12">Continue</button>
+          <div class="field">
+            <label for="name" data-name-label style="display:none">نام</label>
+            <input id="name" name="name" placeholder="نامِ شما" data-name-field style="display:none" />
+          </div>
+          <div class="field" style="margin-top:12px">
+            <label for="auth-email">ایمیل</label>
+            <input id="auth-email" type="email" name="email" placeholder="you@email.com" required />
+          </div>
+          <div class="field" style="margin-top:12px">
+            <label for="auth-pass">رمز</label>
+            <input id="auth-pass" type="password" name="password" placeholder="••••••••" />
+          </div>
+          <button class="btn btn--block" type="submit" style="margin-top:18px" data-magnetic="12">ادامه</button>
         </form>
 
         <div class="row" style="justify-content:space-between">
-          <a class="link-u" href={url('/faq')}>Need help?</a>
-          <a class="link-u" href={url('/shop')}>Keep browsing</a>
+          <a class="link-u" href={url('/faq')}>کمک می‌خواهید؟</a>
+          <a class="link-u" href={url('/shop')}>گشتن ادامه دارد</a>
         </div>
         <p class="form-note" data-auth-note></p>
       </div>
@@ -59,12 +71,12 @@ import { url } from '../lib/paths';
     const note = document.querySelector<HTMLElement>('[data-auth-note]');
     if (!email) {
       if (note) {
-        note.textContent = 'An email address is required — even for a demo.';
+        note.textContent = 'نشانی ایمیل لازم است — حتی برای یک نمایش.';
         note.style.color = 'var(--coral)';
       }
       return;
     }
-    const display = name || email.split('@')[0] || 'Friend';
+    const display = name || email.split('@')[0] || 'دوست';
     try {
       localStorage.setItem('novara:user', JSON.stringify({ name: display, email, since: new Date().toISOString() }));
     } catch {

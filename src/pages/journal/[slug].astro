@@ -16,21 +16,21 @@ if (!post) return Astro.redirect(url('/journal'));
 const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 ---
 
-<BaseLayout page="journal" title={`${post.title} — NOVARA Journal`} description={post.excerpt} ogType="article">
+<BaseLayout page="journal" title={`${post.title} — مجله‌ی نواره`} description={post.excerpt} ogType="article">
   <article>
     <header class="wrap" style="padding-top:calc(var(--header-h) + 30px)">
-      <nav class="page-hero__crumbs" aria-label="Breadcrumb">
-        <a href={url('/')}>Home</a>
-        <Icon name="arrowRight" size={11} />
-        <a href={url('/journal')}>Journal</a>
-        <Icon name="arrowRight" size={11} />
+      <nav class="page-hero__crumbs" aria-label="مسیر صفحه">
+        <a href={url('/')}>خانه</a>
+        <Icon name="arrowLeft" size={11} />
+        <a href={url('/journal')}>مجله</a>
+        <Icon name="arrowLeft" size={11} />
         <span style="color:var(--ink)">{post.category}</span>
       </nav>
       <h1 class="display" style="font-size:clamp(2.3rem,6vw,5rem);max-width:20ch;margin-top:10px">{post.title}</h1>
       <div class="post-meta" style="margin-top:18px">
         <span>{formatDate(post.date)}</span>
         <span>·</span>
-        <span>{post.readTime} read</span>
+        <span>مطالعه: {post.readTime}</span>
         <span>·</span>
         <span>{post.author}</span>
       </div>
@@ -44,11 +44,11 @@ const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
     <div class="wrap article-body">
       <aside class="article-aside">
-        <span class="eyebrow">In this piece</span>
+        <span class="eyebrow">در این نوشته</span>
         <p class="mono muted" style="line-height:1.9">
-          {post.category}<br />{post.readTime} read<br />{post.body.length} paragraphs
+          {post.category}<br />مطالعه: {post.readTime}<br />{new Intl.NumberFormat('fa-IR').format(post.body.length)} بند
         </p>
-        <a class="link-u" href={url('/journal')}>← All notes</a>
+        <a class="link-u" href={url('/journal')}>همه‌ی یادداشت‌ها →</a>
       </aside>
       <div class="prose" data-reveal>
         {post.body.map((para, i) => (
@@ -56,7 +56,7 @@ const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
             <p>{para}</p>
             {i === 1 && (
               <blockquote class="pull-quote">
-                “The things you keep should earn their silence.”
+                «چیزهایی که نگه می‌داری، باید سکوتشان را به دست آورده باشند.»
               </blockquote>
             )}
           </>
@@ -68,10 +68,10 @@ const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
       <div class="wrap">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Keep reading</span>
-            <h2 class="display d3" style="margin-top:10px">More from the journal</h2>
+            <span class="eyebrow">ادامه‌ی خواندن</span>
+            <h2 class="display d3" style="margin-top:10px">بیشتر از مجله</h2>
           </div>
-          <a class="link-u" href={url('/journal')}>All notes →</a>
+          <a class="link-u" href={url('/journal')}>همه‌ی یادداشت‌ها ←</a>
         </div>
         <div class="journal-grid">
           {others.map((p) => (

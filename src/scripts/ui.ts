@@ -15,6 +15,7 @@ import {
   getWishlist,
   isWished,
   money,
+  num,
   removeFromCart,
   setQty,
   shippingCost,
@@ -55,17 +56,17 @@ export function toast(message: string): void {
 function updateBadges(): void {
   const count = cartCount();
   document.querySelectorAll<HTMLElement>('[data-cart-count]').forEach((el) => {
-    el.textContent = String(count);
+    el.textContent = num(count);
     el.classList.toggle('is-on', count > 0);
   });
   const wishCount = getWishlist().length;
   document.querySelectorAll<HTMLElement>('[data-wish-count]').forEach((el) => {
-    el.textContent = String(wishCount);
+    el.textContent = num(wishCount);
     el.classList.toggle('is-on', wishCount > 0);
   });
   const cmpCount = getCompare().length;
   document.querySelectorAll<HTMLElement>('[data-compare-count]').forEach((el) => {
-    el.textContent = String(cmpCount);
+    el.textContent = num(cmpCount);
     el.classList.toggle('is-on', cmpCount > 0);
   });
 }
@@ -98,14 +99,14 @@ function lineItemHTML(id: string, qty: number, color: string): string {
         <a class="line-item__name" href="${item.href}">${item.name}</a>
         <div class="line-item__opt">${color}</div>
         <div class="qty">
-          <button type="button" data-qty="-1" data-id="${item.id}" data-color="${color}" aria-label="Decrease quantity">−</button>
-          <span>${qty}</span>
-          <button type="button" data-qty="1" data-id="${item.id}" data-color="${color}" aria-label="Increase quantity">+</button>
+          <button type="button" data-qty="-1" data-id="${item.id}" data-color="${color}" aria-label="کم‌کردن تعداد">−</button>
+          <span>${num(qty)}</span>
+          <button type="button" data-qty="1" data-id="${item.id}" data-color="${color}" aria-label="افزودن تعداد">+</button>
         </div>
       </div>
-      <div style="text-align:right">
+      <div style="text-align:left">
         <div class="line-item__price">${money(item.price * qty)}</div>
-        <button type="button" class="line-item__remove" data-remove="${item.id}" data-color="${color}">Remove</button>
+        <button type="button" class="line-item__remove" data-remove="${item.id}" data-color="${color}">حذف</button>
       </div>
     </div>`;
 }
@@ -118,19 +119,19 @@ export function renderDrawer(): void {
   if (!cart.length) {
     body.innerHTML = `
       <div class="drawer__empty">
-        <p class="eyebrow">Your bag is empty</p>
-        <p style="max-width:26ch">Nothing chosen yet. The collection is small on purpose.</p>
-        <a class="btn btn--ghost" href="${basePrefix()}/shop">Browse objects</a>
+        <p class="eyebrow">سبد خالی است</p>
+        <p style="max-width:26ch">هنوز چیزی انتخاب نکرده‌اید. مجموعه عمداً کوچک است.</p>
+        <a class="btn btn--ghost" href="${basePrefix()}/shop/">دیدن اشیاء</a>
       </div>`;
     foot.innerHTML = '';
     return;
   }
   body.innerHTML = cart.map((l) => lineItemHTML(l.id, l.qty, l.color)).join('');
   foot.innerHTML = `
-    <div class="drawer__row"><span class="eyebrow">Subtotal</span><strong>${money(cartSubtotal())}</strong></div>
-    <div class="drawer__row"><span class="eyebrow">Shipping</span><span class="mono">${shippingCost() === 0 ? 'Free' : money(shippingCost())}</span></div>
-    <a class="btn btn--block" href="${basePrefix()}/checkout">Checkout <span class="btn__arrow">→</span></a>
-    <a class="btn btn--ghost btn--block" href="${basePrefix()}/cart">View bag</a>`;
+    <div class="drawer__row"><span class="eyebrow">جمع اقلام</span><strong>${money(cartSubtotal())}</strong></div>
+    <div class="drawer__row"><span class="eyebrow">ارسال</span><span class="mono">${shippingCost() === 0 ? 'رایگان' : money(shippingCost())}</span></div>
+    <a class="btn btn--block" href="${basePrefix()}/checkout/">تسویه حساب <span class="btn__arrow">←</span></a>
+    <a class="btn btn--ghost btn--block" href="${basePrefix()}/cart/">دیدن سبد</a>`;
 }
 
 function basePrefix(): string {
@@ -160,8 +161,8 @@ function quickView(id: string): void {
         ${item.highlights.slice(0, 3).map((h) => `<li>— ${h}</li>`).join('')}
       </ul>
       <div class="row">
-        <button class="btn btn--coral" data-add-to-cart="${item.id}">Add to bag</button>
-        <a class="btn btn--ghost" href="${item.href}">Full details</a>
+        <button class="btn btn--coral" data-add-to-cart="${item.id}">افزودن به سبد</button>
+        <a class="btn btn--ghost" href="${item.href}">جزئیات کامل</a>
       </div>
     </div>`;
   modal.classList.add('is-open');
@@ -312,7 +313,7 @@ function bindCommerce(): void {
       const color = add.dataset.color;
       addToCart(id, 1, color);
       const item = findItem(id);
-      toast(`${item?.name ?? 'Item'} added to bag`);
+      toast(`${item?.name ?? 'Item'} به سبد اضافه شد`);
       if (add.dataset.openDrawer === 'true') openDrawer();
       else renderDrawer();
       return;
@@ -324,7 +325,7 @@ function bindCommerce(): void {
       const added = toggleWishlist(id);
       wish.classList.toggle('is-on', added);
       wish.setAttribute('aria-pressed', String(added));
-      toast(added ? 'Saved to wishlist' : 'Removed from wishlist');
+      toast(added ? 'به علاقه‌مندی‌ها اضافه شد' : 'از علاقه‌مندی‌ها حذف شد');
       return;
     }
 
@@ -333,11 +334,11 @@ function bindCommerce(): void {
       const id = cmp.dataset.compare!;
       const res = toggleCompare(id);
       if (res.full) {
-        toast('Compare holds four objects');
+        toast('مقایسه حداکثر چهار شیء را نگه می‌دارد');
         return;
       }
       cmp.classList.toggle('is-on', res.added);
-      toast(res.added ? 'Added to compare' : 'Removed from compare');
+      toast(res.added ? 'به مقایسه اضافه شد' : 'از مقایسه حذف شد');
       return;
     }
 
@@ -364,7 +365,7 @@ function bindCommerce(): void {
       removeFromCart(rm.dataset.remove!, rm.dataset.color);
       renderDrawer();
       document.dispatchEvent(new CustomEvent('novara:cart-updated'));
-      toast('Removed from bag');
+      toast('از سبد حذف شد');
       return;
     }
 
@@ -460,12 +461,12 @@ function initForms(): void {
       e.preventDefault();
       const input = form.querySelector<HTMLInputElement>('input[type="email"]');
       if (!input?.value || !input.checkValidity()) {
-        toast('Please enter a valid email');
+        toast('یک ایمیل معتبر وارد کنید');
         input?.focus();
         return;
       }
       form.innerHTML = `<p class="eyebrow" style="color:var(--lavender)">✳ Welcome to the studio</p><p style="font-family:var(--font-display);font-size:1.4rem">Look out for a letter on Thursday.</p>`;
-      toast('Subscribed — see you Thursday');
+      toast('عضو شدید — پنجشنبه می‌نویسیم');
     });
   });
 
@@ -477,7 +478,7 @@ function initForms(): void {
         note.textContent = 'Demo form — nothing was sent. Everything else on this site really works.';
         note.style.color = 'var(--coral)';
       }
-      toast('Demo form submitted');
+      toast('فرم دمو ارسال شد');
     });
   });
 }

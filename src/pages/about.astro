@@ -7,49 +7,49 @@ import Icon from '../components/Icon.astro';
 import { url } from '../lib/paths';
 
 const values = [
-  { icon: 'leaf', title: 'Materials first', text: 'Unglazed ceramic, unlacquered brass, undyed wool. Nothing that pretends to be something else.' },
-  { icon: 'ruler', title: 'Designed to be used', text: 'Handles you can grip, rims you can drink from, bases heavy enough not to slide.' },
-  { icon: 'refresh', title: 'Repair over replace', text: 'Spare parts are stocked for at least seven years. Send it back and we will fix it.' },
-  { icon: 'gift', title: 'Small runs', text: 'Twenty to eighty pieces per batch. When a batch is gone, it is gone until the next one.' },
+  { icon: 'leaf', title: 'اول جنس', text: 'سرامیکِ بی‌لعاب، برنجِ بی‌روکش، پشمِ رنگ‌نشده. هیچ‌چیزی که ادای چیزِ دیگری را دربیاورد.' },
+  { icon: 'ruler', title: 'ساخته برای استفاده', text: 'دسته‌ای که در دست جا شود، لبه‌ای که بشود از آن نوشید، پایه‌ای که آن‌قدر سنگین باشد که سُر نخورد.' },
+  { icon: 'refresh', title: 'تعمیر، نه تعویض', text: 'قطعات یدکی حداقل هفت سال در انبار می‌ماند. بفرستید تا درستش کنیم.' },
+  { icon: 'gift', title: 'تیراژِ کوچک', text: 'بیست تا هشتاد قطعه در هر دور. وقتی دوری تمام شود، تا دورِ بعد تمام است.' },
 ];
 
 const timeline = [
-  { year: '2021', title: 'A list, not a brand', text: 'Two designers wrote down the twelve objects they actually used every day. Four of them did not exist yet.' },
-  { year: '2023', title: 'The first four', text: 'Lumen Arc, Mono Vase, Nimbus Throw and Orbit went into production with partners we had visited twice.' },
-  { year: '2025', title: 'The studio in Lisbon', text: 'A permanent workshop and a small shopfront on Rua da Boavista, open three days a week.' },
-  { year: '2026', title: 'Ten objects', text: 'The catalogue is complete for now. Next year we add two, and retire one.' },
+  { year: '۱۴۰۰', title: 'یک فهرست، نه یک برند', text: 'دو طراح دوازده شیئی را نوشتند که واقعاً هر روز استفاده می‌کردند. چهارتایشان هنوز وجود نداشت.' },
+  { year: '۱۴۰۲', title: 'چهار قطعه‌ی اول', text: 'لومن آرک، گلدانِ مونو، پتوی نیمبوس و اوربیت با شرکایی که دو بار به کارگاهشان رفته بودیم به تولید رسیدند.' },
+  { year: '۱۴۰۴', title: 'استودیو در لیسبون', text: 'یک کارگاهِ ثابت و یک مغازه‌ی کوچک در خیابان بوآویستا که سه روز در هفته باز است.' },
+  { year: '۱۴۰۵', title: 'ده شیء', text: 'کاتالوگ فعلاً کامل است. سالِ بعد دو تا اضافه می‌کنیم و یکی را بازنشسته.' },
 ];
 ---
 
-<BaseLayout page="about" title="About NOVARA — slow made, quietly kept" description="NOVARA is a small studio store of ten considered objects, made with four partners in Portugal, Scotland and Denmark.">
+<BaseLayout page="about" title="درباره‌ی نواره — آهسته ساخته، آرام نگه‌داشته" description="نواره فروشگاهِ یک استودیوی کوچک است: ده شیء سنجیده، ساخته‌شده با چهار شریک در پرتغال، اسکاتلند و دانمارک.">
   <PageHero
-    eyebrow="About"
-    title="A studio that makes fewer things, better."
-    lede="NOVARA began as a list of twelve objects two designers actually used every day. Ten of them now exist. The list has not grown since 2021 — it has only got better."
-    crumbs={[{ label: 'About' }]}
+    eyebrow="درباره"
+    title="استودیویی که کمتر می‌سازد، بهتر می‌سازد."
+    lede="نواره با فهرستی از دوازده شیء شروع شد که دو طراح واقعاً هر روز استفاده می‌کردند. حالا ده‌تایشان وجود دارد. فهرست از ۱۴۰۰ بزرگ‌تر نشده — فقط بهتر شده."
+    crumbs={[{ label: 'درباره' }]}
   />
 
   <section class="wrap" style="padding-block:0 clamp(30px,5vw,70px)">
     <div class="about-hero" data-parallax-scope>
-      <img src={url('images/editorial/wide-craft.webp')} alt="Travertine bowl in studio light" width="1800" height="1100" data-parallax="8" />
+      <img src={url('images/editorial/wide-craft.webp')} alt="کاسه‌ی تراورتن در نورِ استودیو" width="1800" height="1100" data-parallax="8" />
       <div class="about-hero__badge">
-        <span class="eyebrow eyebrow--light">Est. 2021<br />Lisbon</span>
+        <span class="eyebrow eyebrow--light">تأسیس ۱۴۰۰<br />لیسبون</span>
       </div>
     </div>
   </section>
 
-  <Marquee variant="dark" items={['Four partners', 'Ten objects', 'Zero seasonal drops', 'Repairs for seven years', 'Undyed materials']} />
+  <Marquee variant="dark" items={['چهار شریک', 'ده شیء', 'صفر مجموعه‌ی فصلی', 'هفت سال تعمیر', 'جنسِ رنگ‌نشده', 'تیراژِ کوچک']} />
 
   <section class="section">
     <div class="wrap about-split">
       <div>
-        <span class="eyebrow">Manifesto</span>
-        <h2 class="display d2" data-split style="margin-top:14px">If it cannot justify the space it takes, it does not ship.</h2>
+        <span class="eyebrow">مانیفست</span>
+        <h2 class="display d2" data-split style="margin-top:14px">اگر نتواند فضایی که می‌گیرد را توجیه کند، ساخته نمی‌شود.</h2>
       </div>
       <div class="prose" data-reveal>
-        <p>We are not interested in seasonal drops. A store that asks you to want something new every fortnight is a store that is not confident in what it already makes.</p>
-        <p>So we keep a list. Ten objects, four families, one palette borrowed from stone, brass and undyed wool. Every piece has to survive a year of daily use in our own homes before it goes into production — which is why the list grows slowly.</p>
-        <p>What that produces is a shop that looks almost empty, and a home that does not.</p>
+        <p>ما به مجموعه‌های فصلی علاقه‌ای نداریم. فروشگاهی که هر دو هفته از شما می‌خواهد چیزِ تازه بخواهید، فروشگاهی است که به آنچه می‌سازد مطمئن نیست.</p>
+        <p>پس فهرست نگه می‌داریم. ده شیء، چهار خانواده، یک پالت وام‌گرفته از سنگ، برنج و پشمِ رنگ‌نشده. هر قطعه باید یک سال استفاده‌ی روزمره در خانه‌ی خودمان را دوام بیاورد تا به تولید برسد — به همین دلیل فهرست آهسته رشد می‌کند.</p>
+        <p>نتیجه‌اش فروشگاهی است که تقریباً خالی به‌نظر می‌رسد، و خانه‌ای که نیست.</p>
       </div>
     </div>
   </section>
@@ -58,10 +58,10 @@ const timeline = [
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="eyebrow">What we hold to</span>
-          <h2 class="display d2" data-split style="margin-top:14px">Four rules, no exceptions.</h2>
+          <span class="eyebrow">به چه پایبندیم</span>
+          <h2 class="display d2" data-split style="margin-top:14px">چهار قاعده، بدون استثنا.</h2>
         </div>
-        <p class="lede">Written on the wall of the studio in 2021 and not revised since.</p>
+        <p class="lede">در ۱۴۰۰ روی دیوارِ استودیو نوشته شد و از آن روز بازنگری نشده.</p>
       </div>
       <div class="value-grid">
         {values.map((v, i) => (
@@ -78,7 +78,7 @@ const timeline = [
   <section class="section">
     <div class="wrap about-split about-split--reverse">
       <div class="prose" data-reveal>
-        <span class="eyebrow">Timeline</span>
+        <span class="eyebrow">گاه‌شمار</span>
         {timeline.map((t) => (
           <div class="timeline__row" style="margin-top:26px">
             <span class="mono" style="color:var(--coral)">{t.year}</span>
@@ -88,8 +88,8 @@ const timeline = [
         ))}
       </div>
       <div class="about-media">
-        <img src={url('images/editorial/story-ceramic.webp')} alt="Thrown ceramic in studio light" width="1400" height="1750" loading="lazy" data-parallax="6" style="border-radius:var(--radius-m)" />
-        <img src={url('images/editorial/story-textile.webp')} alt="Undyed wool textile" width="1600" height="1100" loading="lazy" data-parallax="12" style="border-radius:var(--radius-m);margin-top:-18%" />
+        <img src={url('images/editorial/story-ceramic.webp')} alt="سرامیکِ چرخ‌کاری‌شده در نورِ استودیو" width="1400" height="1750" loading="lazy" data-parallax="6" style="border-radius:var(--radius-m)" />
+        <img src={url('images/editorial/story-textile.webp')} alt="پارچه‌ی پشمیِ رنگ‌نشده" width="1600" height="1100" loading="lazy" data-parallax="12" style="border-radius:var(--radius-m);margin-top:-18%" />
       </div>
     </div>
   </section>
@@ -97,10 +97,10 @@ const timeline = [
   <section class="section--tight">
     <div class="wrap">
       <div class="stat-band">
-        <div><strong data-count="10">10</strong><span>Objects in the catalogue</span></div>
-        <div><strong data-count="4">4</strong><span>Studio partners</span></div>
-        <div><strong data-count="7" data-count-suffix=" yrs">7 yrs</strong><span>Parts stocked for repairs</span></div>
-        <div><strong data-count="0">0</strong><span>Seasonal drops, ever</span></div>
+        <div><strong data-count="10">۱۰</strong><span>شیء در کاتالوگ</span></div>
+        <div><strong data-count="4">۴</strong><span>شریکِ استودیو</span></div>
+        <div><strong data-count="7" data-count-suffix=" سال">۷ سال</strong><span>قطعه در انبار برای تعمیر</span></div>
+        <div><strong data-count="0">۰</strong><span>مجموعه‌ی فصلی، هرگز</span></div>
       </div>
     </div>
   </section>

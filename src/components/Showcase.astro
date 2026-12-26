@@ -5,13 +5,13 @@ import { bySlug, products } from '../data/products';
 
 const product = bySlug('lumen-arc-table-lamp') ?? products[0]!;
 const hotspots = [
-  { label: 'Travertine base', style: 'left:18%;bottom:16%' },
-  { label: 'Brushed brass stem', style: 'left:52%;top:52%' },
-  { label: 'Matte dome · 2700K', style: 'left:62%;top:22%' },
+  { label: 'پایه‌ی تراورتن', style: 'right:18%;bottom:16%' },
+  { label: 'ساقه‌ی برنجی', style: 'right:52%;top:52%' },
+  { label: 'کلاهک مات · ۲۷۰۰ کلوین', style: 'right:62%;top:22%' },
 ];
 ---
 
-<section class="showcase" data-showcase data-tone="light" aria-label="Product showcase">
+<section class="showcase" data-showcase data-tone="light" aria-label="نمایش سه‌بعدی محصول">
   <div class="showcase__grid">
     <div class="showcase__stage">
       <div class="showcase__canvas" data-product-canvas></div>
@@ -21,21 +21,21 @@ const hotspots = [
           <span>{h.label}</span>
         </div>
       ))}
-      <div style="position:absolute;left:24px;bottom:20px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-52)">
-        Real-time 3D — drag your cursor, change the finish
+      <div style="position:absolute;inset-inline-start:24px;bottom:20px;font-family:var(--font-sans);font-size:11px;color:var(--ink-52)">
+        سه‌بعدیِ بلادرنگ — نشانگر را حرکت بده و رنگ را عوض کن
       </div>
     </div>
 
     <div class="showcase__panel">
-      <span class="eyebrow" data-reveal><span style="color:var(--coral)">04</span> — In the round</span>
-      <h2 class="display d2" data-split style="max-width:16ch">Look at it from every side.</h2>
+      <span class="eyebrow" data-reveal><span style="color:var(--coral)">۰۵</span> — زیر ذره‌بین</span>
+      <h2 class="display d2" data-split style="max-width:16ch">از هر طرف که نگاهش کنی.</h2>
       <p class="lede" data-reveal>
-        Lumen Arc is modelled in real time, not photographed. Pick a finish below and the object
-        updates instantly — same light, same shadow, different mood.
+        لومن آرک به‌صورت بلادرنگ مدل‌سازی شده، نه عکاسی. رنگ را عوض کن و شیء همان لحظه تغییر
+        می‌کند — همان نور، همان سایه، حال‌وهوای دیگر.
       </p>
 
       <div>
-        <span class="eyebrow" style="margin-bottom:10px;display:block">Finish — <span data-finish-name>{product.colors[0]?.name}</span></span>
+        <span class="eyebrow" style="margin-bottom:10px;display:block">رنگ — <span data-finish-name>{product.colors[0]?.name}</span></span>
         <div class="swatches" data-swatches>
           {product.colors.map((c, i) => (
             <button
@@ -44,7 +44,7 @@ const hotspots = [
               style={`background:${c.hex}`}
               data-hex={c.hex}
               data-name={c.name}
-              aria-label={`Finish ${c.name}`}
+              aria-label={`رنگ ${c.name}`}
               aria-pressed={i === 0 ? 'true' : 'false'}
             ></button>
           ))}
@@ -59,12 +59,12 @@ const hotspots = [
 
       <div class="row">
         <button class="btn btn--coral" type="button" data-add-to-cart={product.id} data-open-drawer="true" data-magnetic="14">
-          Add to bag — {money(product.price)}
+          افزودن به سبد — {money(product.price)}
         </button>
-        <a class="btn btn--ghost" href={url(`/product/${product.slug}`)}>Full details</a>
+        <a class="btn btn--ghost" href={url(`/product/${product.slug}/`)}>جزئیات کامل</a>
       </div>
-      <p class="mono muted" style="display:flex;align-items:center;gap:8px">
-        <Icon name="truck" size={15} /> Free carbon-neutral shipping over $250
+      <p class="mono muted" style="display:flex;align-items:center;gap:8px;font-size:12px">
+        <Icon name="truck" size={15} /> ارسال بدون کربن، رایگان بالای ۴ میلیون
       </p>
     </div>
   </div>
@@ -79,12 +79,10 @@ const hotspots = [
     const nameEl = document.querySelector<HTMLElement>('[data-finish-name]');
     document.querySelectorAll<HTMLElement>('[data-swatches] .swatch').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document
-          .querySelectorAll('[data-swatches] .swatch')
-          .forEach((b) => {
-            b.classList.remove('is-active');
-            b.setAttribute('aria-pressed', 'false');
-          });
+        document.querySelectorAll('[data-swatches] .swatch').forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('is-active');
         btn.setAttribute('aria-pressed', 'true');
         const hex = btn.dataset.hex ?? '#d9c7ae';

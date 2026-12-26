@@ -6,44 +6,49 @@ import { url } from '../lib/paths';
 
 const groups = [
   {
-    title: 'Orders & shipping',
+    title: 'سفارش و ارسال',
     items: [
-      { q: 'How long does delivery take?', a: 'Orders leave the studio within 2–3 working days. Standard delivery is 2–4 days inside the EU and 4–7 days outside it. Shipping is free over $250.' },
-      { q: 'Do you ship outside the EU?', a: 'Yes. Duties are calculated at checkout and paid by us — the price you see is the price you pay.' },
-      { q: 'Can I change my address after ordering?', a: 'If the order has not left the studio, yes — write to studio@novara.studio with the order number before 10:00 CET.' },
-      { q: 'Is the packaging plastic-free?', a: 'The outer box is recycled and recyclable, filled with paper honeycomb. The only plastic in the parcel is a small glass-protection sleeve, which we are replacing in 2027.' },
+      { q: 'ارسال چقدر طول می‌کشد؟', a: 'سفارش‌ها در ۲ تا ۳ روزِ کاری از استودیو بیرون می‌روند. ارسالِ استاندارد ۲ تا ۴ روز کاری است و ارسال بالای ۴ میلیون تومان رایگان می‌شود.' },
+      { q: 'به شهرهای کوچک هم می‌فرستید؟', a: 'بله. هزینه‌ی ارسال در تسویه‌حساب حساب می‌شود و همان چیزی است که می‌بینید — بدون هزینه‌ی پنهان.' },
+      { q: 'بعد از ثبت سفارش می‌توانم نشانی را عوض کنم؟', a: 'اگر سفارش از استودیو بیرون نرفته باشد، بله — پیش از ساعت ۱۰ صبح با شماره‌ی سفارش به studio@novara.studio بنویسید.' },
+      { q: 'بسته‌بندی پلاستیک دارد؟', a: 'جعبه‌ی بیرونی بازیافتی و قابل بازیافت است و با لانه‌زنبوریِ کاغذی پر می‌شود. تنها پلاستیکِ بسته یک روکشِ نازک برای شیشه است که در ۱۴۰۶ جایگزینش می‌کنیم.' },
     ],
   },
   {
-    title: 'Returns & repairs',
+    title: 'مرجوعی و تعمیر',
     items: [
-      { q: 'What is the returns window?', a: '30 days from delivery, in the original packaging. We refund the item price; return shipping is on you unless the piece arrived damaged.' },
-      { q: 'Something arrived broken.', a: 'Send a photo within 7 days and we ship a replacement immediately, no return required for small pieces.' },
-      { q: 'Do you repair out of guarantee?', a: 'Yes — we stock spare parts for seven years and repair at cost after the two-year guarantee ends.' },
+      { q: 'مهلت مرجوعی چقدر است؟', a: '۳۰ روز از زمان تحویل، با بسته‌بندی اصلی. قیمت کالا برمی‌گردد؛ هزینه‌ی ارسالِ برگشت با شماست، مگر اینکه قطعه آسیب‌دیده رسیده باشد.' },
+      { q: 'چیزی شکسته رسیده.', a: 'تا ۷ روز عکس بفرستید؛ برای قطعات کوچک بدون نیاز به برگشت، همان روز جایگزین می‌فرستیم.' },
+      { q: 'بعد از ضمانت هم تعمیر می‌کنید؟', a: 'بله — قطعات یدکی را هفت سال نگه می‌داریم و بعد از ضمانتِ دو ساله، تعمیر با هزینه‌ی تمام‌شده انجام می‌شود.' },
     ],
   },
   {
-    title: 'Products & materials',
+    title: 'محصول و جنس',
     items: [
-      { q: 'Why do two Mono vases look different?', a: 'They are thrown by hand from stoneware. A few millimetres of variation and a slightly uneven rim are the signature, not a defect.' },
-      { q: 'Will the brass stay shiny?', a: 'Unlacquered brass darkens with touch. Polish monthly for a bright finish, or leave it to develop a patina.' },
-      { q: 'Is the wool ethically sourced?', a: 'Undyed lambswool from a cooperative of nine farms in the Scottish Borders, traced to the flock.' },
-      { q: 'Are the electronics repairable?', a: 'Pebble Speaker and Aura Diffuser both open with a single screw type, and batteries are replaceable through the studio.' },
+      { q: 'چرا دو گلدانِ مونو با هم فرق دارند؟', a: 'با دست و از سنگ‌نما چرخ‌کاری می‌شوند. چند میلی‌متر تفاوت و لبه‌ای کمی ناهموار، امضای کار است نه ایراد.' },
+      { q: 'برنجِ براق می‌ماند؟', a: 'برنجِ بدون روکش با لمس تیره می‌شود. برای سطح براق ماهی یک‌بار پولیش بزنید، یا بگذارید پرده‌ی زمانه را بگیرد.' },
+      { q: 'پشم از کجا می‌آید؟', a: 'پشمِ رنگ‌نشده از تعاونیِ نه مزرعه در حاشیه‌ی اسکاتلند، با شناسنامه تا سطحِ گله.' },
+      { q: 'الکترونیک‌ها تعمیرپذیرند؟', a: 'بلندگوی پبل و پخش‌کننده‌ی آئورا هر دو با یک نوع پیچ باز می‌شوند و باتری‌شان از طریق استودیو تعویض می‌شود.' },
     ],
   },
   {
-    title: 'About this website',
+    title: 'درباره‌ی همین سایت',
     items: [
-      { q: 'Is this a real shop?', a: 'No. NOVARA is a design showcase — a fully working storefront front-end with a demonstration checkout. No payment is ever taken and nothing ships.' },
-      { q: 'Where is my bag stored?', a: 'In your browser local storage. Clear your site data and the bag, wishlist and compare list reset.' },
-      { q: 'Which parts are real?', a: 'Filtering, sorting, search, the bag, wishlist, compare, the discount maths and the 3D product viewer all work. Only the payment step is simulated.' },
+      { q: 'این فروشگاه واقعی است؟', a: 'نه. نواره یک نمایشِ طراحی است — یک فروشگاه کاملاً کارکننده در سمت کاربر با تسویه‌حسابِ نمایشی. هیچ پرداختی انجام نمی‌شود و چیزی ارسال نمی‌شود.' },
+      { q: 'سبد خریدم کجا ذخیره می‌شود؟', a: 'در حافظه‌ی محلیِ مرورگر خودتان. اگر داده‌های سایت را پاک کنید، سبد و علاقه‌مندی‌ها و مقایسه صفر می‌شوند.' },
+      { q: 'کدام بخش‌ها واقعاً کار می‌کنند؟', a: 'فیلتر، مرتب‌سازی، جست‌وجو، سبد، علاقه‌مندی، مقایسه، محاسبه‌ی تخفیف و نمایشگر سه‌بعدیِ محصول همه کار می‌کنند. فقط مرحله‌ی پرداخت شبیه‌سازی شده است.' },
     ],
   },
 ];
 ---
 
-<BaseLayout page="faq" title="Questions & FAQ — NOVARA" description="Shipping, returns, repairs, materials and how this demonstration storefront works.">
-  <PageHero eyebrow="Help" title="Questions, answered plainly." lede="Everything we get asked, grouped by the thing people actually want to know." crumbs={[{ label: 'FAQ' }]} />
+<BaseLayout page="faq" title="پرسش‌های پرتکرار — نواره" description="ارسال، مرجوعی، تعمیر، جنس و اینکه این فروشگاه نمایشی چطور کار می‌کند.">
+  <PageHero
+    eyebrow="راهنما"
+    title="پرسش‌ها، با جوابِ روشن."
+    lede="هر چیزی که می‌پرسند، دسته‌بندی‌شده بر اساس همان چیزی که واقعاً می‌خواهید بدانید."
+    crumbs={[{ label: 'پرسش‌ها' }]}
+  />
 
   <section class="section--tight" style="padding-top:0">
     <div class="wrap faq-wrap">
@@ -51,12 +56,12 @@ const groups = [
         {groups.map((g, i) => (
           <a class="link-u" href={`#faq-${i}`}>{g.title}</a>
         ))}
-        <a class="link-u" href={url('/contact')}>Contact the studio →</a>
+        <a class="link-u" href={url('/contact')}>نوشتن به استودیو ←</a>
       </aside>
       <div class="stack" style="gap:clamp(28px,4vw,56px)">
         {groups.map((g, i) => (
           <div id={`faq-${i}`}>
-            <span class="eyebrow" style="color:var(--coral)">0{i + 1}</span>
+            <span class="eyebrow" style="color:var(--coral)">{["۰۱","۰۲","۰۳","۰۴"][i]}</span>
             <h2 class="display d3" style="margin-block:10px 16px">{g.title}</h2>
             <div class="faq">
               {g.items.map((item) => (

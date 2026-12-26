@@ -1,0 +1,37 @@
+---
+const lines = [
+  'در این خانه',
+  'هر چیز فقط یک کار را خوب انجام می‌دهد:',
+  'لیوان، نگه‌داشتن.',
+  'چراغ، بلند ماندن.',
+  'و صندلی، یادت انداختن',
+  'که می‌شود نشست و کاری نکرد.',
+];
+---
+
+<section class="poem" data-tone="paper" aria-label="بند شعری">
+  <span class="poem__spark" style="top:14%;right:12%" aria-hidden="true">✳</span>
+  <span class="poem__spark" style="bottom:18%;left:9%;animation-delay:-3s" aria-hidden="true">✳</span>
+  <span class="poem__spark" style="top:62%;right:24%;animation-delay:-6s" aria-hidden="true">✳</span>
+
+  <div class="wrap">
+    <span class="eyebrow" data-reveal>بند — درباره‌ی کارِ اشیا</span>
+    <div class="poem__body">
+      {lines.map((line, i) => (
+        <p
+          class="poem__line"
+          data-reveal
+          data-reveal-delay={String(i * 90)}
+          style={i === 0 ? 'color:var(--ink)' : i === lines.length - 1 ? 'color:var(--coral)' : ''}
+        >
+          {line}
+        </p>
+      ))}
+    </div>
+    <div class="poem__foot">
+      <span class="mono muted" style="font-size:11px">نواره — دفترچه‌ی شماره‌ی ۹</span>
+      <span class="poem__rule" aria-hidden="true"></span>
+      <span class="mono muted" style="font-size:11px">۱۴۰۴</span>
+    </div>
+  </div>
+</section>

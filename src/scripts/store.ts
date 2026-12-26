@@ -43,10 +43,13 @@ const KEY_WISH = 'novara:wishlist:v1';
 const KEY_CMP = 'novara:compare:v1';
 const KEY_COUPON = 'novara:coupon:v1';
 
+export const SHIPPING_FREE_FROM = 4000000;
+export const SHIPPING_FLAT = 350000;
+
 export const COUPONS: Coupon[] = [
-  { code: 'NOVARA10', kind: 'percent', value: 10, label: '10% welcome discount' },
-  { code: 'STUDIO25', kind: 'percent', value: 25, label: 'Studio friends — 25% off' },
-  { code: 'SHIP50', kind: 'amount', value: 50, label: '$50 off orders over $300' },
+  { code: 'NOVARA10', kind: 'percent', value: 10, label: '۱۰٪ تخفیفِ خوش‌آمد' },
+  { code: 'STUDIO25', kind: 'percent', value: 25, label: '۲۵٪ تخفیف دوستان استودیو' },
+  { code: 'SHIP50', kind: 'amount', value: 500000, label: '۵۰۰ هزار تومان تخفیف بالای ۵ میلیون' },
 ];
 
 const listeners = new Set<() => void>();
@@ -162,11 +165,11 @@ export function getCoupon(): Coupon | null {
 export function applyCoupon(code: string): { ok: boolean; message: string } {
   const clean = code.trim().toUpperCase();
   const found = COUPONS.find((c) => c.code === clean);
-  if (!found) return { ok: false, message: 'That code is not valid.' };
-  if (found.code === 'SHIP50' && cartSubtotal() < 300)
-    return { ok: false, message: 'SHIP50 needs a $300 subtotal.' };
+  if (!found) return { ok: false, message: 'این کد معتبر نیست.' };
+  if (found.code === 'SHIP50' && cartSubtotal() < 5000000)
+    return { ok: false, message: 'کد SHIP50 برای سبدهای بالای ۵ میلیون تومان است.' };
   write(KEY_COUPON, found);
-  return { ok: true, message: `${found.code} applied — ${found.label}.` };
+  return { ok: true, message: `${found.code} اعمال شد — ${found.label}.` };
 }
 
 export function clearCoupon(): void {
@@ -184,7 +187,7 @@ export function discountAmount(): number {
 export function shippingCost(): number {
   const subtotal = cartSubtotal();
   if (subtotal === 0) return 0;
-  return subtotal >= 250 ? 0 : 18;
+  return subtotal >= SHIPPING_FREE_FROM ? 0 : SHIPPING_FLAT;
 }
 
 export function cartTotal(): number {
@@ -243,9 +246,7 @@ export function clearCompare(): void {
 /* ---------------- helpers ---------------- */
 
 export const money = (value: number): string =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(value);
+  `${new Intl.NumberFormat('fa-IR').format(Math.round(value))} تومان`;
+
+export const num = (value: number): string =>
+  new Intl.NumberFormat('fa-IR').format(Math.round(value));
