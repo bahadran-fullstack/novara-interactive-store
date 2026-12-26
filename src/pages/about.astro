@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Marquee from '../components/Marquee.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/paths';
+
+const values = [
+  { icon: 'leaf', title: 'Materials first', text: 'Unglazed ceramic, unlacquered brass, undyed wool. Nothing that pretends to be something else.' },
+  { icon: 'ruler', title: 'Designed to be used', text: 'Handles you can grip, rims you can drink from, bases heavy enough not to slide.' },
+  { icon: 'refresh', title: 'Repair over replace', text: 'Spare parts are stocked for at least seven years. Send it back and we will fix it.' },
+  { icon: 'gift', title: 'Small runs', text: 'Twenty to eighty pieces per batch. When a batch is gone, it is gone until the next one.' },
+];
+
+const timeline = [
+  { year: '2021', title: 'A list, not a brand', text: 'Two designers wrote down the twelve objects they actually used every day. Four of them did not exist yet.' },
+  { year: '2023', title: 'The first four', text: 'Lumen Arc, Mono Vase, Nimbus Throw and Orbit went into production with partners we had visited twice.' },
+  { year: '2025', title: 'The studio in Lisbon', text: 'A permanent workshop and a small shopfront on Rua da Boavista, open three days a week.' },
+  { year: '2026', title: 'Ten objects', text: 'The catalogue is complete for now. Next year we add two, and retire one.' },
+];
+---
+
+<BaseLayout page="about" title="About NOVARA — slow made, quietly kept" description="NOVARA is a small studio store of ten considered objects, made with four partners in Portugal, Scotland and Denmark.">
+  <PageHero
+    eyebrow="About"
+    title="A studio that makes fewer things, better."
+    lede="NOVARA began as a list of twelve objects two designers actually used every day. Ten of them now exist. The list has not grown since 2021 — it has only got better."
+    crumbs={[{ label: 'About' }]}
+  />
+
+  <section class="wrap" style="padding-block:0 clamp(30px,5vw,70px)">
+    <div class="about-hero" data-parallax-scope>
+      <img src={url('images/editorial/wide-studio.webp')} alt="Studio still life" width="1800" height="1100" data-parallax="8" />
+      <div class="about-hero__badge">
+        <span class="eyebrow eyebrow--light">Est. 2021<br />Lisbon</span>
+      </div>
+    </div>
+  </section>
+
+  <Marquee variant="dark" items={['Four partners', 'Ten objects', 'Zero seasonal drops', 'Repairs for seven years', 'Undyed materials']} />
+
+  <section class="section">
+    <div class="wrap about-split">
+      <div>
+        <span class="eyebrow">Manifesto</span>
+        <h2 class="display d2" data-split style="margin-top:14px">If it cannot justify the space it takes, it does not ship.</h2>
+      </div>
+      <div class="prose" data-reveal>
+        <p>We are not interested in seasonal drops. A store that asks you to want something new every fortnight is a store that is not confident in what it already makes.</p>
+        <p>So we keep a list. Ten objects, four families, one palette borrowed from stone, brass and undyed wool. Every piece has to survive a year of daily use in our own homes before it goes into production — which is why the list grows slowly.</p>
+        <p>What that produces is a shop that looks almost empty, and a home that does not.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-deep">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">What we hold to</span>
+          <h2 class="display d2" data-split style="margin-top:14px">Four rules, no exceptions.</h2>
+        </div>
+        <p class="lede">Written on the wall of the studio in 2021 and not revised since.</p>
+      </div>
+      <div class="value-grid">
+        {values.map((v, i) => (
+          <article class="value-card" data-reveal data-reveal-delay={String(i * 80)}>
+            <Icon name={v.icon} size={22} />
+            <h3 class="d4">{v.title}</h3>
+            <p>{v.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap about-split about-split--reverse">
+      <div class="prose" data-reveal>
+        <span class="eyebrow">Timeline</span>
+        {timeline.map((t) => (
+          <div class="timeline__row" style="margin-top:26px">
+            <span class="mono" style="color:var(--coral)">{t.year}</span>
+            <h3 class="d4" style="margin-top:6px">{t.title}</h3>
+            <p style="margin-top:6px;color:var(--ink-72);font-size:14.5px">{t.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="about-media">
+        <img src={url('images/editorial/story-ceramic.webp')} alt="Thrown ceramic in studio light" width="1400" height="1750" loading="lazy" data-parallax="6" style="border-radius:var(--radius-m)" />
+        <img src={url('images/editorial/story-textile.webp')} alt="Undyed wool textile" width="1600" height="1100" loading="lazy" data-parallax="12" style="border-radius:var(--radius-m);margin-top:-18%" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="stat-band">
+        <div><strong data-count="10">10</strong><span>Objects in the catalogue</span></div>
+        <div><strong data-count="4">4</strong><span>Studio partners</span></div>
+        <div><strong data-count="7" data-count-suffix=" yrs">7 yrs</strong><span>Parts stocked for repairs</span></div>
+        <div><strong data-count="0">0</strong><span>Seasonal drops, ever</span></div>
+      </div>
+    </div>
+  </section>
+
+  <Newsletter />
+</BaseLayout>
+
+<style>
+  .about-hero {
+    position: relative;
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    aspect-ratio: 16 / 7;
+  }
+  .about-hero img {
+    width: 100%;
+    height: 118%;
+    object-fit: cover;
+  }
+  .about-hero__badge {
+    position: absolute;
+    inset-block-end: 18px;
+    inset-inline-start: 18px;
+    background: color-mix(in srgb, var(--void) 70%, transparent);
+    backdrop-filter: blur(8px);
+    padding: 12px 16px;
+    border-radius: 999px;
+  }
+  .about-split {
+    display: grid;
+    gap: clamp(24px, 4vw, 60px);
+  }
+  @media (min-width: 900px) {
+    .about-split {
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: start;
+    }
+    .about-split--reverse {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+  }
+  .about-media img {
+    display: block;
+    width: 100%;
+  }
+  .value-grid {
+    display: grid;
+    gap: clamp(12px, 1.6vw, 22px);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .value-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+    padding: clamp(18px, 2.4vw, 28px);
+    display: grid;
+    gap: 10px;
+    background: var(--paper);
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+  }
+  .value-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 40px -32px rgba(18, 16, 14, 0.5);
+  }
+  .value-card svg {
+    color: var(--coral);
+  }
+  .value-card p {
+    font-size: 14px;
+    color: var(--ink-72);
+  }
+  .stat-band {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(16px, 3vw, 40px);
+    border-block: 1px solid var(--line);
+    padding-block: clamp(20px, 3vw, 34px);
+  }
+  @media (min-width: 800px) {
+    .stat-band {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .stat-band strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+  .stat-band span {
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-52);
+  }
+</style>

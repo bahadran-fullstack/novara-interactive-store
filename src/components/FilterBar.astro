@@ -1,0 +1,106 @@
+---
+import Icon from './Icon.astro';
+import { categories, products } from '../data/products';
+
+export interface Props {
+  showSort?: boolean;
+  showSearch?: boolean;
+}
+const { showSort = true, showSearch = false } = Astro.props;
+---
+
+<div class="shopbar">
+  <div class="chip-row" data-shop-filters>
+    <button class="chip is-active" type="button" data-filter="all">All ({products.length})</button>
+    {categories.map((c) => (
+      <button class="chip" type="button" data-filter={c.slug}>
+        {c.name} ({products.filter((p) => p.category === c.slug).length})
+      </button>
+    ))}
+  </div>
+  <div class="row" style="gap:10px">
+    {showSearch && (
+      <label class="row" style="gap:8px;border:1px solid var(--line);border-radius:999px;padding:0 12px">
+        <Icon name="search" size={14} />
+        <input
+          type="search"
+          placeholder="Search"
+          data-inline-search
+          style="border:0;background:none;outline:none;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:10px 0;width:130px"
+        />
+      </label>
+    )}
+    <span class="results-count" data-results-count>{products.length} objects</span>
+    {showSort && (
+      <select class="select" data-sort aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="price-asc">Price ↑</option>
+        <option value="price-desc">Price ↓</option>
+        <option value="name">A–Z</option>
+        <option value="rating">Rating</option>
+      </select>
+    )}
+  </div>
+</div>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('[data-shop-grid]');
+  const sort = document.querySelector<HTMLSelectElement>('[data-sort]');
+  const countEl = document.querySelector<HTMLElement>('[data-results-count]');
+  const searchInput = document.querySelector<HTMLInputElement>('[data-inline-search]');
+
+  if (grid) {
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('.pcard'));
+    let activeFilter = 'all';
+    let query = '';
+
+    const apply = (): void => {
+      let shown = 0;
+      cards.forEach((card) => {
+        const cat = card.dataset.category ?? '';
+        const name = (card.dataset.name ?? '').toLowerCase();
+        const matchCat = activeFilter === 'all' || cat === activeFilter;
+        const matchQuery = !query || name.includes(query);
+        const visible = matchCat && matchQuery;
+        card.style.display = visible ? '' : 'none';
+        if (visible) shown += 1;
+      });
+      if (countEl) countEl.textContent = `${shown} object${shown === 1 ? '' : 's'}`;
+
+      const sorter = sort?.value ?? 'featured';
+      const sorted = [...cards].sort((a, b) => {
+        const pa = Number(a.dataset.price ?? 0);
+        const pb = Number(b.dataset.price ?? 0);
+        if (sorter === 'price-asc') return pa - pb;
+        if (sorter === 'price-desc') return pb - pa;
+        if (sorter === 'name') return (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '');
+        if (sorter === 'rating') return Number(b.dataset.rating ?? 0) - Number(a.dataset.rating ?? 0);
+        return Number(a.dataset.order ?? 0) - Number(b.dataset.order ?? 0);
+      });
+      sorted.forEach((card) => grid.appendChild(card));
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-shop-filters] [data-filter]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('[data-shop-filters] [data-filter]').forEach((c) => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+        activeFilter = chip.dataset.filter ?? 'all';
+        apply();
+      });
+    });
+    sort?.addEventListener('change', apply);
+    searchInput?.addEventListener('input', () => {
+      query = searchInput.value.trim().toLowerCase();
+      apply();
+    });
+
+    // deep link: /shop?category=textiles
+    const params = new URLSearchParams(window.location.search);
+    const initial = params.get('category');
+    if (initial) {
+      const chip = document.querySelector<HTMLElement>(`[data-shop-filters] [data-filter="${initial}"]`);
+      if (chip) chip.click();
+    }
+    apply();
+  }
+</script>

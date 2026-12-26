@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { url } from '../lib/paths';
+
+const groups = [
+  {
+    title: 'Orders & shipping',
+    items: [
+      { q: 'How long does delivery take?', a: 'Orders leave the studio within 2–3 working days. Standard delivery is 2–4 days inside the EU and 4–7 days outside it. Shipping is free over $250.' },
+      { q: 'Do you ship outside the EU?', a: 'Yes. Duties are calculated at checkout and paid by us — the price you see is the price you pay.' },
+      { q: 'Can I change my address after ordering?', a: 'If the order has not left the studio, yes — write to studio@novara.studio with the order number before 10:00 CET.' },
+      { q: 'Is the packaging plastic-free?', a: 'The outer box is recycled and recyclable, filled with paper honeycomb. The only plastic in the parcel is a small glass-protection sleeve, which we are replacing in 2027.' },
+    ],
+  },
+  {
+    title: 'Returns & repairs',
+    items: [
+      { q: 'What is the returns window?', a: '30 days from delivery, in the original packaging. We refund the item price; return shipping is on you unless the piece arrived damaged.' },
+      { q: 'Something arrived broken.', a: 'Send a photo within 7 days and we ship a replacement immediately, no return required for small pieces.' },
+      { q: 'Do you repair out of guarantee?', a: 'Yes — we stock spare parts for seven years and repair at cost after the two-year guarantee ends.' },
+    ],
+  },
+  {
+    title: 'Products & materials',
+    items: [
+      { q: 'Why do two Mono vases look different?', a: 'They are thrown by hand from stoneware. A few millimetres of variation and a slightly uneven rim are the signature, not a defect.' },
+      { q: 'Will the brass stay shiny?', a: 'Unlacquered brass darkens with touch. Polish monthly for a bright finish, or leave it to develop a patina.' },
+      { q: 'Is the wool ethically sourced?', a: 'Undyed lambswool from a cooperative of nine farms in the Scottish Borders, traced to the flock.' },
+      { q: 'Are the electronics repairable?', a: 'Pebble Speaker and Aura Diffuser both open with a single screw type, and batteries are replaceable through the studio.' },
+    ],
+  },
+  {
+    title: 'About this website',
+    items: [
+      { q: 'Is this a real shop?', a: 'No. NOVARA is a design showcase — a fully working storefront front-end with a demonstration checkout. No payment is ever taken and nothing ships.' },
+      { q: 'Where is my bag stored?', a: 'In your browser local storage. Clear your site data and the bag, wishlist and compare list reset.' },
+      { q: 'Which parts are real?', a: 'Filtering, sorting, search, the bag, wishlist, compare, the discount maths and the 3D product viewer all work. Only the payment step is simulated.' },
+    ],
+  },
+];
+---
+
+<BaseLayout page="faq" title="Questions & FAQ — NOVARA" description="Shipping, returns, repairs, materials and how this demonstration storefront works.">
+  <PageHero eyebrow="Help" title="Questions, answered plainly." lede="Everything we get asked, grouped by the thing people actually want to know." crumbs={[{ label: 'FAQ' }]} />
+
+  <section class="section--tight" style="padding-top:0">
+    <div class="wrap faq-wrap">
+      <aside class="faq-nav">
+        {groups.map((g, i) => (
+          <a class="link-u" href={`#faq-${i}`}>{g.title}</a>
+        ))}
+        <a class="link-u" href={url('/contact')}>Contact the studio →</a>
+      </aside>
+      <div class="stack" style="gap:clamp(28px,4vw,56px)">
+        {groups.map((g, i) => (
+          <div id={`faq-${i}`}>
+            <span class="eyebrow" style="color:var(--coral)">0{i + 1}</span>
+            <h2 class="display d3" style="margin-block:10px 16px">{g.title}</h2>
+            <div class="faq">
+              {g.items.map((item) => (
+                <details>
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Newsletter />
+</BaseLayout>
+
+<style>
+  .faq-wrap {
+    display: grid;
+    gap: clamp(20px, 3vw, 50px);
+  }
+  @media (min-width: 900px) {
+    .faq-wrap {
+      grid-template-columns: 200px minmax(0, 1fr);
+      align-items: start;
+    }
+    .faq-nav {
+      position: sticky;
+      top: calc(var(--header-h) + 30px);
+      display: grid;
+      gap: 10px;
+    }
+  }
+</style>

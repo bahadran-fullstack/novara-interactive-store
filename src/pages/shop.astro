@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import FilterBar from '../components/FilterBar.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Newsletter from '../components/Newsletter.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import { categories, products } from '../data/products';
+import { url } from '../lib/paths';
+---
+
+<BaseLayout
+  page="shop"
+  title="Shop all objects — NOVARA"
+  description="The complete NOVARA catalogue: lighting, ceramics and glass, textiles and objects. Ten pieces, made in small runs."
+>
+  <PageHero
+    eyebrow="The catalogue"
+    title="Ten objects, no filler."
+    lede="Filter by family, sort by price, and add straight to the bag. Nothing here is filler — if it did not earn its place, it did not ship."
+    crumbs={[{ label: 'Shop' }]}
+  />
+
+  <div class="wrap">
+    <FilterBar showSort showSearch />
+  </div>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="grid-products" data-shop-grid>
+        {products.map((p, i) => <ProductCard product={p} index={i} reveal={false} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-deep">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Families</span>
+          <h2 class="display d2" data-split style="margin-top:12px">Or start from a feeling.</h2>
+        </div>
+        <p class="lede">Each family is small on purpose — three or four pieces that were designed to be in the same room.</p>
+      </div>
+      <div class="grid-products" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+        {categories.map((c) => (
+          <a class="col-card" href={url(`/shop?category=${c.slug}`)} style="width:100%;aspect-ratio:4/5" data-cursor-label="Browse">
+            <img src={url(c.cover)} alt={c.name} width="1200" height="1500" loading="lazy" decoding="async" />
+            <div class="col-card__top"><span>{c.index}</span><span>{products.filter((p) => p.category === c.slug).length} objects</span></div>
+            <div>
+              <h3>{c.name}</h3>
+              <span class="col-card__cta">Browse →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight"><TrustStrip /></section>
+  <Newsletter />
+</BaseLayout>

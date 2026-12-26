@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { categories } from '../data/products';
+import { url } from '../lib/paths';
+---
+
+<BaseLayout
+  page="search"
+  title="Search — NOVARA"
+  description="Search the NOVARA catalogue by name, material or family."
+>
+  <PageHero
+    eyebrow="Search"
+    title="Find the object."
+    lede="Type a name, a material or a mood. Results filter as you type — search runs entirely in your browser."
+    crumbs={[{ label: 'Search' }]}
+  />
+
+  <section class="section--tight" style="padding-top:0">
+    <div class="wrap">
+      <div class="search-shell">
+        <label class="search-field">
+          <Icon name="search" size={20} />
+          <input
+            type="search"
+            data-search-input
+            placeholder="Try “linen”, “brass”, “lamp”…"
+            aria-label="Search products"
+            autocomplete="off"
+          />
+          <button type="button" class="search-clear" data-search-clear aria-label="Clear search">
+            <Icon name="close" size={15} />
+          </button>
+        </label>
+
+        <div class="pill-row" style="margin-top:16px">
+          <span class="eyebrow">Suggestions</span>
+          {['Lamp', 'Linen', 'Brass', 'Ceramic', 'Wool', 'Glass'].map((s) => (
+            <button class="chip" type="button" data-suggest={s}>{s}</button>
+          ))}
+        </div>
+      </div>
+
+      <p class="results-count" style="margin-top:26px" data-search-count>Showing all 10 objects</p>
+      <div class="grid-products" style="margin-top:18px" data-search-grid></div>
+
+      <div data-search-empty style="display:none" class="empty-state">
+        <span class="eyebrow">Nothing found</span>
+        <h3 class="display">No object by that name.</h3>
+        <p class="muted" style="max-width:38ch">The catalogue is deliberately small. Try “ceramic”, “wool”, or browse everything instead.</p>
+        <a class="btn btn--ghost" href={url('/shop')}>Browse all objects</a>
+      </div>
+
+      <div class="section-head" style="margin-top:70px">
+        <div>
+          <span class="eyebrow">Families</span>
+          <h2 class="display d3" style="margin-top:10px">Jump straight to a family</h2>
+        </div>
+      </div>
+      <div class="pill-row">
+        {categories.map((c) => (
+          <a class="chip" href={url(`/shop?category=${c.slug}`)}>{c.name}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .search-shell {
+    padding: clamp(18px, 2.4vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    background: var(--paper);
+  }
+  .search-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-block-end: 1px solid var(--line-strong);
+    padding-block: 6px;
+    color: var(--ink-52);
+  }
+  .search-field input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 3vw, 2.2rem);
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    padding-block: 8px;
+  }
+  .search-field input::placeholder {
+    color: var(--ink-32);
+  }
+  .search-clear {
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--bone-deep);
+  }
+</style>
+
+<script>
+  import { catalog, money } from '../scripts/store';
+
+  const grid = document.querySelector<HTMLElement>('[data-search-grid]');
+  const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+  const countEl = document.querySelector<HTMLElement>('[data-search-count]');
+  const emptyEl = document.querySelector<HTMLElement>('[data-search-empty]');
+  const clearBtn = document.querySelector<HTMLElement>('[data-search-clear]');
+  const items = catalog();
+
+  const cardHTML = (p: (typeof items)[number], i: number): string => `
+    <article class="pcard" data-tilt="5">
+      <div class="pcard__media" data-tilt-inner>
+        <a href="${p.href}" data-cursor-label="View" aria-label="${p.name}">
+          <img src="${p.image}" alt="${p.name}" width="760" height="950" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async" />
+        </a>
+        <div class="pcard__badges">
+          ${p.badge ? `<span class="pcard__badge">${p.badge}</span>` : ''}
+          ${p.compareAt ? '<span class="pcard__badge pcard__badge--sale">Sale</span>' : ''}
+        </div>
+        <button class="pcard__fav" type="button" data-wish="${p.id}" aria-label="Save ${p.name}">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>
+        </button>
+        <div class="pcard__quick">
+          <button class="btn" type="button" data-add-to-cart="${p.id}">Add to bag</button>
+          <button class="btn" type="button" data-quick-view="${p.id}">Quick view</button>
+        </div>
+      </div>
+      <div class="pcard__meta">
+        <div>
+          <a class="pcard__name" href="${p.href}">${p.name}</a>
+          <div class="pcard__cat">${p.category}</div>
+          <div class="pcard__swatches">${p.colors.slice(0, 4).map((c) => `<i style="background:${c.hex}"></i>`).join('')}</div>
+        </div>
+        <div class="pcard__price">${money(p.price)}${p.compareAt ? `<s>${money(p.compareAt)}</s>` : ''}</div>
+      </div>
+    </article>`;
+
+  const render = (query: string): void => {
+    const q = query.trim().toLowerCase();
+    const results = q
+      ? items.filter((p) =>
+          [p.name, p.tagline, p.category, ...p.materials, ...p.highlights]
+            .join(' ')
+            .toLowerCase()
+            .includes(q),
+        )
+      : items;
+    if (!grid) return;
+    grid.innerHTML = results.map(cardHTML).join('');
+    if (countEl) countEl.textContent = q ? `${results.length} result${results.length === 1 ? '' : 's'} for “${query}”` : `Showing all ${items.length} objects`;
+    if (emptyEl) emptyEl.style.display = results.length ? 'none' : 'grid';
+  };
+
+  render('');
+  input?.addEventListener('input', () => render(input.value));
+  clearBtn?.addEventListener('click', () => {
+    if (input) input.value = '';
+    render('');
+    input?.focus();
+  });
+  document.querySelectorAll<HTMLElement>('[data-suggest]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (input) input.value = btn.dataset.suggest ?? '';
+      render(input?.value ?? '');
+    });
+  });
+</script>

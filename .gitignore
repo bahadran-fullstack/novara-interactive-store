@@ -1,0 +1,17 @@
+# build output
+dist/
+.astro/
+# dependencies
+node_modules/
+# local tooling
+shots/
+raw/
+*.tar.xz
+fonts.css
+probe.mjs
+probe2.mjs
+shot.mjs
+secshot.mjs
+walk.mjs
+.DS_Store
+*.log

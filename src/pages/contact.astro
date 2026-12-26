@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { url } from '../lib/paths';
+---
+
+<BaseLayout page="contact" title="Contact — NOVARA" description="Write to the NOVARA studio in Lisbon, or visit the shopfront on Rua da Boavista.">
+  <PageHero eyebrow="Contact" title="Say hello to the studio." lede="A real person reads every message — usually within a working day. For orders, include your order number." crumbs={[{ label: 'Contact' }]} />
+
+  <section class="section--tight" style="padding-top:0">
+    <div class="wrap contact-grid">
+      <form class="contact-form" data-fake-submit novalidate>
+        <div class="field-row field-row--2">
+          <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" placeholder="Ada Lovelace" /></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" placeholder="you@email.com" /></div>
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label for="c-topic">Topic</label>
+          <select id="c-topic" name="topic">
+            <option>Product question</option>
+            <option>Order or shipping</option>
+            <option>Repair or spare part</option>
+            <option>Press &amp; wholesale</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" name="message" rows="6" placeholder="Tell us what you need…"></textarea>
+        </div>
+        <div class="row" style="justify-content:space-between;margin-top:18px">
+          <p class="form-note" data-form-note>This is a demo form — nothing is sent.</p>
+          <button class="btn" type="submit" data-magnetic="12">Send message <span class="btn__arrow">→</span></button>
+        </div>
+      </form>
+
+      <aside class="contact-aside">
+        <div class="summary" style="position:static">
+          <span class="eyebrow">Studio</span>
+          <p style="font-family:var(--font-display);font-size:1.35rem;line-height:1.25">Rua da Boavista 21<br />1200-066 Lisbon<br />Portugal</p>
+          <div class="stack" style="gap:8px;margin-top:6px">
+            <a class="link-u" href="mailto:studio@novara.studio">studio@novara.studio</a>
+            <span class="mono muted">+351 210 000 000</span>
+          </div>
+          <hr class="rule" />
+          <div class="stack" style="gap:6px">
+            <span class="eyebrow"><Icon name="pin" size={13} /> Shopfront hours</span>
+            <p class="mono muted" style="font-size:11px;line-height:1.7">Thu–Sat · 11:00–19:00<br />Studio visits by appointment<br />Closed August</p>
+          </div>
+        </div>
+
+        <div class="contact-map" aria-hidden="true">
+          <svg viewBox="0 0 400 260" role="presentation">
+            <rect width="400" height="260" fill="#e6ded1" />
+            <g stroke="#cfc4b3" stroke-width="1.5">
+              <path d="M0 60h400M0 140h400M0 200h400M70 0v260M180 0v260M300 0v260" />
+            </g>
+            <path d="M-20 210C80 190 140 120 220 130s120 60 200 30" stroke="#b8a6f4" stroke-width="3" fill="none" />
+            <circle cx="220" cy="130" r="7" fill="#e9542e" />
+            <circle cx="220" cy="130" r="16" fill="none" stroke="#e9542e" stroke-opacity=".4" />
+          </svg>
+          <span class="mono">38.7080° N, 9.1550° W</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section--tight bg-deep">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Before you write</span>
+          <h2 class="display d3" style="margin-top:10px">The three fastest answers</h2>
+        </div>
+        <a class="link-u" href={url('/faq')}>All questions →</a>
+      </div>
+      <div class="faq">
+        <details><summary>When does my order ship?</summary><p>Within 2–3 working days, carbon-neutral. You will get a tracking link by email.</p></details>
+        <details><summary>Can I return an object?</summary><p>Yes — 30 days, in the original packaging, no questions asked beyond a short note about why.</p></details>
+        <details><summary>Do you repair?</summary><p>We stock spare parts for seven years and repair for free within the two-year guarantee.</p></details>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: clamp(20px, 3vw, 44px);
+  }
+  @media (min-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: start;
+    }
+  }
+  .contact-form {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: clamp(18px, 2.6vw, 32px);
+  }
+  .contact-aside {
+    display: grid;
+    gap: 16px;
+  }
+  .contact-map {
+    position: relative;
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .contact-map svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .contact-map span {
+    position: absolute;
+    inset-block-end: 10px;
+    inset-inline-start: 12px;
+    background: color-mix(in srgb, var(--paper) 85%, transparent);
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/paths';
+
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  crumbs?: Crumb[];
+  align?: 'left' | 'center';
+  tone?: 'bone' | 'paper' | 'void';
+}
+const { eyebrow, title, lede, crumbs = [], align = 'left', tone = 'bone' } = Astro.props;
+---
+
+<section
+  class="page-hero"
+  style={`background:${tone === 'void' ? 'var(--void)' : tone === 'paper' ? 'var(--paper)' : 'transparent'};${tone === 'void' ? 'color:var(--bone)' : ''}${align === 'center' ? 'text-align:center' : ''}`}
+>
+  <div class="wrap">
+    {
+      crumbs.length > 0 && (
+        <nav class="page-hero__crumbs" aria-label="Breadcrumb" style={align === 'center' ? 'justify-content:center' : ''}>
+          <a href={url('/')}>Home</a>
+          {crumbs.map((c) => (
+            <>
+              <Icon name="arrowRight" size={11} />
+              {c.href ? <a href={c.href}>{c.label}</a> : <span style="color:var(--ink)">{c.label}</span>}
+            </>
+          ))}
+        </nav>
+      )
+    }
+    {eyebrow && <span class={`eyebrow ${tone === 'void' ? 'eyebrow--light' : ''}`} style={align === 'center' ? 'justify-content:center' : ''}>{eyebrow}</span>}
+    <h1 class="display" data-split style={`margin-top:12px;${align === 'center' ? 'margin-inline:auto' : ''}`}>{title}</h1>
+    {lede && <p class="page-hero__sub" style={`${align === 'center' ? 'margin-inline:auto' : ''};${tone === 'void' ? 'color:rgba(241,235,226,.7)' : ''}`}>{lede}</p>}
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { url } from '../lib/paths';
+---
+
+<BaseLayout page="legal" title="Terms, shipping & privacy — NOVARA" description="Demonstration terms of service, shipping policy, returns and privacy notes for the NOVARA showcase.">
+  <PageHero eyebrow="Legal" title="The small print, in plain language." lede="This is a design demonstration, so treat everything here as illustrative. Still, we wrote it the way we would want to read it." crumbs={[{ label: 'Legal' }]} />
+
+  <section class="section--tight" style="padding-top:0">
+    <div class="wrap prose" style="max-width:76ch" data-reveal>
+      <h2 id="terms">Terms of use</h2>
+      <p>NOVARA is a demonstration storefront built to show what a small, craft-led shop could feel like online. No goods are sold, no payment is processed and no contract is formed by using this site. All prices are illustrative and in US dollars.</p>
+
+      <h2 id="shipping">Shipping</h2>
+      <p>In the fictional version of this store, orders leave Lisbon within 2–3 working days by carbon-neutral carrier. Shipping is free over $250; below that a flat $18 applies. Nothing will actually be dispatched.</p>
+
+      <h2 id="returns">Returns &amp; repairs</h2>
+      <p>Returns are accepted within 30 days in original packaging. Spare parts are stocked for seven years, and repairs are free inside the two-year guarantee. As a demonstration, no returns process exists.</p>
+
+      <h2 id="privacy">Privacy</h2>
+      <p>This site stores exactly four things in your browser: your bag, your wishlist, your compare list and — if you use the demo sign-in — a display name. Nothing is transmitted to a server. There are no analytics scripts, no advertising pixels and no cookies beyond those local values.</p>
+      <p>Clearing site data removes all of it permanently.</p>
+
+      <h2 id="accessibility">Accessibility</h2>
+      <p>The interface is keyboard-navigable, respects <em>prefers-reduced-motion</em> (animation is reduced to a minimum and the 3D scenes render a single static frame), and targets WCAG AA contrast for all body text. If something is hard to use, that is a bug — please report it.</p>
+
+      <h2 id="credits">Credits</h2>
+      <p>Design and build: a single studio project using Astro, TypeScript, three.js and GSAP. Imagery is art-directed for this project. Typefaces: Instrument Serif, Inter Tight and DM Mono, all self-hosted.</p>
+
+      <p class="mono muted" style="margin-top:20px">Last updated — December 2026</p>
+
+      <a class="btn btn--ghost" href={url('/contact')} style="justify-self:start;margin-top:10px">Something unclear? Ask us</a>
+    </div>
+  </section>
+</BaseLayout>

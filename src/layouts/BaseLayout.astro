@@ -1,0 +1,153 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { products, categoryName } from '../data/products';
+import { base, url } from '../lib/paths';
+import serifNormal from '../fonts/instrument-serif-normal-400.woff2?url';
+import interTight from '../fonts/inter-tight-normal-300.woff2?url';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  /** 'dark' keeps the header transparent over a dark page top */
+  headerTheme?: 'dark' | 'light';
+  preloader?: boolean;
+  page?: string;
+  ogType?: string;
+}
+
+const {
+  title = 'NOVARA — Objects for slow living',
+  description = 'NOVARA is a small studio store of ten considered objects: sculptural lighting, hand-thrown ceramics, undyed textiles and honest electronics.',
+  headerTheme = 'light',
+  preloader = false,
+  page = 'inner',
+  ogType = 'website',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://bahadran-fullstack.github.io').toString();
+
+const clientCatalog = products.map((p) => ({
+  id: p.id,
+  slug: p.slug,
+  name: p.name,
+  tagline: p.tagline,
+  category: categoryName(p.category),
+  categorySlug: p.category,
+  price: p.price,
+  compareAt: p.compareAt ?? null,
+  image: url(p.images.card),
+  gallery: [url(p.images.main), url(p.images.detail), url(p.images.wide)],
+  colors: p.colors,
+  href: url(`/product/${p.slug}`),
+  rating: p.rating,
+  reviews: p.reviews,
+  badge: p.badge ?? null,
+  stock: p.stock,
+  highlights: p.highlights,
+  materials: p.materials,
+}));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  name: 'NOVARA',
+  description,
+  url: canonical,
+  image: url('images/editorial/wide-studio.webp'),
+  priceRange: '$89–$289',
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0b0a09" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="novara-base" content={base} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={url('images/editorial/wide-studio.webp')} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={serifNormal} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interTight} as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      // preloader only greets you once per session
+      try {
+        if (sessionStorage.getItem('novara:seen')) {
+          document.documentElement.dataset.skipPreloader = 'true';
+        } else {
+          document.documentElement.dataset.lock = 'true';
+        }
+      } catch (e) {}
+    </script>
+  </head>
+
+  <body data-header-theme={headerTheme} data-page={page}>
+    <div class="scroll-progress" data-progress></div>
+
+    <div class="cursor" data-cursor aria-hidden="true"><span class="cursor__label"></span></div>
+    <div class="cursor-dot" data-cursor-dot aria-hidden="true"></div>
+
+    {
+      preloader && (
+        <div class="preloader" data-preloader aria-hidden="true">
+          <div class="preloader__inner">
+            <div class="preloader__mark"><span>NOVARA</span></div>
+            <div class="preloader__bar"><i data-preloader-bar></i></div>
+            <div class="preloader__pct" data-preloader-pct>0%</div>
+          </div>
+        </div>
+      )
+    }
+
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+
+    <div class="scrim" data-scrim></div>
+
+    <aside class="drawer" data-drawer aria-label="Shopping bag" aria-hidden="true">
+      <div class="drawer__head">
+        <h3>Your bag</h3>
+        <button class="icon-btn" type="button" data-drawer-close aria-label="Close bag">
+          <Icon name="close" size={16} />
+        </button>
+      </div>
+      <div class="drawer__body" data-drawer-body></div>
+      <div class="drawer__foot" data-drawer-foot></div>
+    </aside>
+
+    <div class="modal" data-modal role="dialog" aria-modal="true" aria-label="Quick view">
+      <div class="modal__panel">
+        <button class="modal__close" type="button" data-modal-close aria-label="Close">
+          <Icon name="close" size={15} />
+        </button>
+        <div data-modal-content style="display:contents"></div>
+      </div>
+    </div>
+
+    <script type="application/json" id="novara-catalog" set:html={JSON.stringify(clientCatalog)} />
+
+    <script>
+      import { initGlobal } from '../scripts/ui';
+      import { initMotion } from '../scripts/motion';
+      initGlobal();
+      initMotion();
+    </script>
+  </body>
+</html>

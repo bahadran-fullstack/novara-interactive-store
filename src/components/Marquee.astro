@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+export interface Props {
+  items?: string[];
+  variant?: 'coral' | 'dark';
+  speed?: number;
+  icon?: string;
+}
+const {
+  items = ['Free shipping over $250', 'Hand-finished in small batches', '30-day returns', 'New objects monthly'],
+  variant = 'coral',
+  speed = 70,
+  icon = 'sparkle',
+} = Astro.props;
+const loop = [...items, ...items];
+---
+
+<div class={`marquee ${variant === 'dark' ? 'marquee--dark' : ''}`} aria-hidden="true">
+  <div class="marquee__track" data-speed={String(speed)}>
+    {[0, 1].map(() => (
+      <div class="marquee__group">
+        {loop.map((item) => (
+          <span>
+            {item}
+            <Icon name={icon} size={14} stroke={1} />
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

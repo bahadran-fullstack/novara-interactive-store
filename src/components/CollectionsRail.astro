@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { url } from '../lib/paths';
+import { categories, products } from '../data/products';
+
+const counts = (slug: string) => products.filter((p) => p.category === slug).length;
+---
+
+<section class="section" id="collections" data-tone="light">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" data-reveal><span style="color:var(--coral)">03</span> — Collections</span>
+        <h2 class="display d2" data-split style="margin-top:14px">Four families, one palette.</h2>
+      </div>
+      <p class="lede" data-reveal data-reveal-delay="100">
+        Scroll sideways — the rail is pinned, so the page moves through the collections rather than
+        past them.
+      </p>
+    </div>
+  </div>
+
+  <div class="rail" data-rail>
+    <div class="rail__track" data-rail-track>
+      {categories.map((cat) => (
+        <a class="col-card" href={url(`/shop?category=${cat.slug}`)} data-cursor-label="Browse">
+          <img
+            src={url(cat.cover)}
+            alt={cat.name}
+            width="1200"
+            height="1500"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="col-card__top">
+            <span>{cat.index} — Collection</span>
+            <span>{counts(cat.slug)} objects</span>
+          </div>
+          <div>
+            <h3>{cat.name}</h3>
+            <p>{cat.blurb}</p>
+            <span class="col-card__cta">Browse <Icon name="arrowRight" size={14} /></span>
+          </div>
+        </a>
+      ))}
+      <div class="col-card" style="display:grid;place-content:center;background:var(--void);color:var(--bone);text-align:center">
+        <div>
+          <span class="eyebrow eyebrow--light">The whole catalogue</span>
+          <h3 style="margin-top:10px">Ten objects,<br />no filler.</h3>
+          <a class="btn btn--light" href={url('/shop')} style="margin-top:18px" data-magnetic="12">Shop all</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

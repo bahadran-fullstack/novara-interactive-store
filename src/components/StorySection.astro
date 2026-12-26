@@ -1,0 +1,90 @@
+---
+import { url } from '../lib/paths';
+
+const chapters = [
+  {
+    index: '01',
+    title: 'We buy less, and we keep it longer.',
+    body: 'NOVARA began as a reaction to the twelve-object shelf: a rule that if something cannot justify the space it occupies, it does not ship.',
+    img: 'images/editorial/story-ceramic.webp',
+    alt: 'Hand-thrown stoneware vase in studio light',
+  },
+  {
+    index: '02',
+    title: 'Materials that age instead of wearing out.',
+    body: 'Unglazed ceramic, unlacquered brass, undyed wool. All three change with touch — which is exactly the point of living with an object.',
+    img: 'images/editorial/story-textile.webp',
+    alt: 'Folded undyed wool throw',
+  },
+  {
+    index: '03',
+    title: 'Made in small runs, by people we know.',
+    body: 'A ceramics barn outside Lisbon, a mill in the Borders, a metal shop in Porto. We visit every partner twice a year and pay before production.',
+    img: 'images/editorial/editorial-light.webp',
+    alt: 'Brass candleholder in warm light',
+  },
+];
+---
+
+<section class="story" data-story data-tone="dark" data-dark>
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:clamp(24px,4vw,48px)">
+      <div>
+        <span class="eyebrow eyebrow--light"><span style="color:var(--coral)">02</span> — Brand story</span>
+        <h2 class="display d2" data-split style="margin-top:14px;color:var(--bone)">
+          Slow made, quietly kept.
+        </h2>
+      </div>
+      <p class="lede" style="color:rgba(241,235,226,.66)" data-reveal>
+        Scroll through three chapters — the image follows the story, not the other way around.
+      </p>
+    </div>
+
+    <div class="story__grid">
+      <div class="story__media">
+        {chapters.map((c, i) => (
+          <img
+            src={url(c.img)}
+            alt={c.alt}
+            width="1400"
+            height="1750"
+            loading="lazy"
+            decoding="async"
+            class={i === 0 ? 'is-active' : ''}
+            data-story-img
+          />
+        ))}
+        <span class="story__media-count" data-story-count>01 / 03</span>
+      </div>
+
+      <div>
+        {chapters.map((c) => (
+          <article class="story__chapter" data-story-chapter>
+            <span class="eyebrow eyebrow--light story__index">{c.index} — Chapter</span>
+            <h3>{c.title}</h3>
+            <p>{c.body}</p>
+            {c.index === '03' && (
+              <div class="story__stats">
+                <div class="story__stat">
+                  <strong data-count="10">10</strong>
+                  <span>Objects in total</span>
+                </div>
+                <div class="story__stat">
+                  <strong data-count="4">4</strong>
+                  <span>Studio partners</span>
+                </div>
+                <div class="story__stat">
+                  <strong data-count="6" data-count-suffix=" wks">6 wks</strong>
+                  <span>Average lead time</span>
+                </div>
+              </div>
+            )}
+          </article>
+        ))}
+        <a class="btn btn--light" href={url('/about')} data-magnetic="14" style="margin-top:20px">
+          Read the full story <span class="btn__arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

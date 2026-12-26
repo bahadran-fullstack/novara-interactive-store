@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import Icon from '../../components/Icon.astro';
+import { posts, byJournalSlug } from '../../data/journal';
+import { url, formatDate } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { slug: p.slug } }));
+}
+
+const { slug } = Astro.props;
+const post = byJournalSlug(slug);
+if (!post) return Astro.redirect(url('/journal'));
+
+const others = posts.filter((p) => p.slug !== post.slug).slice(0, 3);
+---
+
+<BaseLayout page="journal" title={`${post.title} — NOVARA Journal`} description={post.excerpt} ogType="article">
+  <article>
+    <header class="wrap" style="padding-top:calc(var(--header-h) + 30px)">
+      <nav class="page-hero__crumbs" aria-label="Breadcrumb">
+        <a href={url('/')}>Home</a>
+        <Icon name="arrowRight" size={11} />
+        <a href={url('/journal')}>Journal</a>
+        <Icon name="arrowRight" size={11} />
+        <span style="color:var(--ink)">{post.category}</span>
+      </nav>
+      <h1 class="display" style="font-size:clamp(2.3rem,6vw,5rem);max-width:20ch;margin-top:10px">{post.title}</h1>
+      <div class="post-meta" style="margin-top:18px">
+        <span>{formatDate(post.date)}</span>
+        <span>·</span>
+        <span>{post.readTime} read</span>
+        <span>·</span>
+        <span>{post.author}</span>
+      </div>
+    </header>
+
+    <div class="wrap" style="margin-top:clamp(20px,3vw,40px)">
+      <div class="article-cover">
+        <img src={url(post.cover)} alt={post.title} width="1400" height="900" fetchpriority="high" decoding="async" />
+      </div>
+    </div>
+
+    <div class="wrap article-body">
+      <aside class="article-aside">
+        <span class="eyebrow">In this piece</span>
+        <p class="mono muted" style="line-height:1.9">
+          {post.category}<br />{post.readTime} read<br />{post.body.length} paragraphs
+        </p>
+        <a class="link-u" href={url('/journal')}>← All notes</a>
+      </aside>
+      <div class="prose" data-reveal>
+        {post.body.map((para, i) => (
+          <>
+            <p>{para}</p>
+            {i === 1 && (
+              <blockquote class="pull-quote">
+                “The things you keep should earn their silence.”
+              </blockquote>
+            )}
+          </>
+        ))}
+      </div>
+    </div>
+
+    <section class="section--tight">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Keep reading</span>
+            <h2 class="display d3" style="margin-top:10px">More from the journal</h2>
+          </div>
+          <a class="link-u" href={url('/journal')}>All notes →</a>
+        </div>
+        <div class="journal-grid">
+          {others.map((p) => (
+            <a class="post-card" href={url(`/journal/${p.slug}`)}>
+              <div class="post-card__media"><img src={url(p.cover)} alt={p.title} width="1200" height="900" loading="lazy" decoding="async" /></div>
+              <span class="post-meta">{p.category} · {p.readTime}</span>
+              <h3>{p.title}</h3>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <Newsletter />
+  </article>
+</BaseLayout>
+
+<style>
+  .article-cover {
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    aspect-ratio: 16 / 8;
+  }
+  .article-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .article-body {
+    display: grid;
+    gap: clamp(20px, 3vw, 48px);
+    padding-block: clamp(30px, 5vw, 70px);
+  }
+  @media (min-width: 900px) {
+    .article-body {
+      grid-template-columns: 220px minmax(0, 1fr);
+      align-items: start;
+    }
+    .article-aside {
+      position: sticky;
+      top: calc(var(--header-h) + 30px);
+      display: grid;
+      gap: 14px;
+    }
+  }
+  .pull-quote {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-block: 0.4em;
+    padding-inline-start: 20px;
+    border-inline-start: 2px solid var(--coral);
+    color: var(--ink);
+  }
+</style>

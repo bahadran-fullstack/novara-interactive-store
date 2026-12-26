@@ -1,0 +1,60 @@
+---
+import { url, money } from '../lib/paths';
+import { bySlug, products } from '../data/products';
+
+const pick = (slug: string) => bySlug(slug) ?? products[0]!;
+const tiles = [
+  { p: pick('lumen-arc-table-lamp'), cls: 'bento__item--hero', label: 'Object 01 — Lighting', big: true },
+  { p: pick('mono-sculptural-vase'), cls: 'bento__item--tall', label: 'Object 03 — Ceramics' },
+  { p: pick('pebble-portable-speaker'), cls: '', label: 'Object 08 — Objects' },
+  { p: pick('orbit-brass-candleholder'), cls: '', label: 'Object 10 — Objects' },
+  { p: pick('nimbus-wool-throw'), cls: 'bento__item--strip', label: 'Object 06 — Textiles' },
+];
+---
+
+<section class="section" id="featured" data-tone="light">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" data-reveal><span style="color:var(--coral)">01</span> — Curated</span>
+        <h2 class="display d2" data-split style="margin-top:14px">Five objects that hold a room together.</h2>
+      </div>
+      <p class="lede" data-reveal data-reveal-delay="120">
+        Chosen for how they behave in a real home rather than how they photograph. Move your cursor
+        across a tile — each one leans a little differently.
+      </p>
+    </div>
+
+    <div class="bento" data-parallax-scope>
+      {tiles.map((tile, i) => (
+        <a
+          class={`bento__item ${tile.cls}`}
+          href={url(`/product/${tile.p.slug}`)}
+          data-tilt={tile.big ? 3 : 6}
+          data-reveal="true"
+          data-reveal-delay={String(i * 90)}
+          data-cursor-label="Open"
+        >
+          <img
+            src={url(tile.p.images.wide)}
+            alt={tile.p.name}
+            width="1400"
+            height="1000"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+            data-parallax={tile.big ? '6' : '10'}
+            style="position:absolute;inset:0;width:100%;height:112%;object-fit:cover;z-index:-2"
+          />
+          <div data-tilt-inner style="display:contents">
+            <span class="bento__label">{tile.label}</span>
+          </div>
+          <div>
+            <h3 class="bento__title">{tile.p.name}</h3>
+            <p class="mono" style="margin-top:8px;color:var(--ink-72)">{money(tile.p.price)}</p>
+            <span class="btn btn--ghost" style="margin-top:14px;display:inline-flex">Explore</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

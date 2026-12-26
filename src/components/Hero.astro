@@ -1,0 +1,84 @@
+---
+import { url, money } from '../lib/paths';
+import { products } from '../data/products';
+
+const heroProduct = products.find((p) => p.slug === 'lumen-arc-table-lamp') ?? products[0]!;
+---
+
+<section class="hero" data-hero data-dark aria-label="NOVARA introduction">
+  <div class="hero__gl" data-hero-canvas></div>
+  <div class="hero__gl-fallback" style="display:none"></div>
+  <div class="hero__glow" aria-hidden="true"></div>
+
+  <div class="wrap hero__inner" data-hero-content>
+    <div class="hero__top" data-hero-fade>
+      <span class="eyebrow eyebrow--light">Est. 2026 — Lisbon &amp; Copenhagen</span>
+      <span class="hero__meta" data-hero-fade>
+        <span>Ten objects</span>
+        <span aria-hidden="true">✳</span>
+        <span>Four families</span>
+      </span>
+    </div>
+
+    <h1 class="hero__title">
+      <span class="line" style="display:block;overflow:hidden"><span style="display:block">Objects</span></span>
+      <span class="line" style="display:block;overflow:hidden"><span style="display:block">for slow <em>living</em></span></span>
+    </h1>
+
+    <div class="hero__bottom">
+      <p class="hero__copy" data-hero-fade>
+        A small, deliberate catalogue of sculptural lighting, hand-thrown ceramics and undyed
+        textiles. Made to be used daily, kept for years, and never in the way.
+      </p>
+
+      <div class="hero__actions" data-hero-fade>
+        <a class="btn btn--light" href={url('/shop')} data-magnetic="14">
+          Shop the collection <span class="btn__arrow">→</span>
+        </a>
+        <a class="btn" href={url('/about')} style="border:1px solid rgba(241,235,226,.34);background:transparent;color:var(--bone)" data-magnetic="10">
+          Our philosophy
+        </a>
+      </div>
+
+      <div class="hero__meta" data-hero-fade style="flex-direction:column;align-items:flex-start;gap:6px">
+        <a class="link-u" href={url(`/product/${heroProduct.slug}`)}>Featured — {heroProduct.name}</a>
+        <span class="num">{money(heroProduct.price)} · free shipping over $250</span>
+      </div>
+    </div>
+  </div>
+
+  <a class="hero__float" href={url(`/product/${heroProduct.slug}`)} data-tilt="9">
+    <div class="hero__card" data-tilt-inner>
+      <img
+        src={url(heroProduct.images.card)}
+        alt={heroProduct.name}
+        width="400"
+        height="500"
+        loading="eager"
+        decoding="async"
+      />
+      <small>Object 01 — {heroProduct.tagline}</small>
+      <strong>{heroProduct.name}</strong>
+    </div>
+  </a>
+
+  <span class="hero__side" aria-hidden="true">Scroll to explore the collection ✳</span>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <i></i>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<script>
+  import { initHeroScene } from '../scripts/three/hero-scene';
+
+  const stage = document.querySelector<HTMLElement>('[data-hero-canvas]');
+  if (stage) {
+    const handle = initHeroScene(stage);
+    if (!handle) {
+      const fallback = document.querySelector<HTMLElement>('.hero__gl-fallback');
+      if (fallback) fallback.style.display = 'block';
+    }
+  }
+</script>

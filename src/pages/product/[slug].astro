@@ -1,0 +1,269 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { products, bySlug, related, categoryName } from '../../data/products';
+import { url, money } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return products.map((p) => ({ params: { slug: p.slug }, props: { slug: p.slug } }));
+}
+
+const { slug } = Astro.props;
+const product = bySlug(slug);
+
+if (!product) {
+  return Astro.redirect(url('/shop'));
+}
+
+const gallery = [
+  { src: product.images.main, label: 'Full view' },
+  { src: product.images.detail, label: 'Detail' },
+  { src: product.images.wide, label: 'In situ' },
+];
+const alsoLike = related(product, 4);
+const cat = categoryName(product.category);
+---
+
+<BaseLayout
+  page="product"
+  title={`${product.name} — ${product.tagline} | NOVARA`}
+  description={product.description}
+  ogType="product"
+>
+  <section class="wrap" style="padding-top:calc(var(--header-h) + 18px)">
+    <nav class="page-hero__crumbs" aria-label="Breadcrumb" style="margin-bottom:6px">
+      <a href={url('/')}>Home</a>
+      <Icon name="arrowRight" size={11} />
+      <a href={url('/shop')}>Shop</a>
+      <Icon name="arrowRight" size={11} />
+      <a href={url(`/shop?category=${product.category}`)}>{cat}</a>
+      <Icon name="arrowRight" size={11} />
+      <span style="color:var(--ink)">{product.name}</span>
+    </nav>
+  </section>
+
+  <div class="wrap pdp">
+    <div class="pdp__gallery">
+      <div class="pdp__main" data-zoom>
+        <img
+          src={url(gallery[0]!.src)}
+          alt={product.name}
+          width="1200"
+          height="1500"
+          data-gallery-main
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <div class="pdp__thumbs">
+        {gallery.map((g, i) => (
+          <button
+            type="button"
+            class={i === 0 ? 'is-active' : ''}
+            data-gallery-thumb={url(g.src)}
+            aria-label={g.label}
+          >
+            <img src={url(g.src)} alt={g.label} width="300" height="375" loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
+
+      <div class="row" style="margin-top:10px;gap:10px">
+        <span class="mono muted" style="display:flex;align-items:center;gap:6px"><Icon name="ruler" size={14} /> {product.specs[0]?.value}</span>
+        <span class="mono muted" style="display:flex;align-items:center;gap:6px"><Icon name="leaf" size={14} /> {product.materials[0]}</span>
+      </div>
+    </div>
+
+    <div class="pdp__info">
+      <div class="row" style="justify-content:space-between">
+        <span class="eyebrow"><span style="color:var(--coral)">{product.id.replace('nv-', '')}</span> — {cat}</span>
+        {product.badge && <span class="tag">{product.badge}</span>}
+      </div>
+
+      <div>
+        <h1 class="display d2" style="margin:0">{product.name}</h1>
+        <p class="mono muted" style="margin-top:8px">{product.tagline}</p>
+      </div>
+
+      <div class="pdp__price">
+        {money(product.price)}
+        {product.compareAt && <s>{money(product.compareAt)}</s>}
+        {product.compareAt && <span class="tag" style="color:var(--coral);border-color:rgba(233,84,46,.4)">Save {money(product.compareAt - product.price)}</span>}
+      </div>
+
+      <div class="pdp__rating">
+        <span class="stars" aria-hidden="true">
+          {Array.from({ length: 5 }).map(() => <svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8L12 3.5z" /></svg>)}
+        </span>
+        <span>{product.rating} · {product.reviews} reviews</span>
+      </div>
+
+      <p class="lede" style="max-width:52ch">{product.description}</p>
+
+      <div>
+        <span class="eyebrow" style="display:block;margin-bottom:10px">
+          Colour — <span data-color-name>{product.colors[0]?.name}</span>
+        </span>
+        <div class="swatches" data-pdp-colors>
+          {product.colors.map((c, i) => (
+            <button
+              class={`swatch ${i === 0 ? 'is-active' : ''}`}
+              type="button"
+              style={`background:${c.hex}`}
+              data-hex={c.hex}
+              data-name={c.name}
+              aria-label={`Colour ${c.name}`}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            ></button>
+          ))}
+        </div>
+      </div>
+
+      <div class="row" style="gap:10px;align-items:center">
+        <div class="qty" style="margin:0">
+          <button type="button" data-pdp-qty="-1" aria-label="Decrease">−</button>
+          <span data-pdp-qty-value>1</span>
+          <button type="button" data-pdp-qty="1" aria-label="Increase">+</button>
+        </div>
+        <button
+          class="btn btn--coral"
+          type="button"
+          data-pdp-add
+          data-id={product.id}
+          data-magnetic="12"
+          style="flex:1"
+        >
+          Add to bag — {money(product.price)}
+        </button>
+      </div>
+
+      <div class="row" style="gap:8px">
+        <button class="btn btn--ghost" type="button" data-wish={product.id} style="flex:1">
+          <Icon name="heart" size={14} /> Wishlist
+        </button>
+        <button class="btn btn--ghost" type="button" data-compare={product.id} style="flex:1">
+          <Icon name="compare" size={14} /> Compare
+        </button>
+      </div>
+
+      <div class="row mono muted" style="gap:16px;flex-wrap:wrap">
+        <span style="display:flex;align-items:center;gap:6px"><Icon name="truck" size={14} /> Ships in 2–3 days</span>
+        <span style="display:flex;align-items:center;gap:6px"><Icon name="refresh" size={14} /> 30-day returns</span>
+        <span style="display:flex;align-items:center;gap:6px"><Icon name="shield" size={14} /> 2-year guarantee</span>
+      </div>
+
+      <div class="accordion">
+        <details open>
+          <summary>Why we make it</summary>
+          <div class="accordion__body">
+            <ul>{product.highlights.map((h) => <li>{h}</li>)}</ul>
+          </div>
+        </details>
+        <details>
+          <summary>Dimensions &amp; material</summary>
+          <div class="accordion__body">
+            <ul>{product.specs.map((s) => <li><strong style="font-weight:500">{s.label}:</strong>&nbsp;{s.value}</li>)}</ul>
+            <ul>{product.materials.map((m) => <li>{m}</li>)}</ul>
+          </div>
+        </details>
+        <details>
+          <summary>Care &amp; shipping</summary>
+          <div class="accordion__body">
+            <p>Wipe with a soft, dry cloth. Avoid abrasive cleaners. Carbon-neutral shipping is free over $250; returns accepted within 30 days in the original packaging.</p>
+            <p class="mono muted">Demo store — no real payment is ever taken.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <section class="section--tight bg-deep">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Also consider</span>
+          <h2 class="display d3" style="margin-top:10px">Pairs well with</h2>
+        </div>
+        <a class="link-u" href={url('/shop')}>All objects →</a>
+      </div>
+      <div class="grid-products">
+        {alsoLike.map((p, i) => <ProductCard product={p} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <Newsletter />
+</BaseLayout>
+
+<script>
+  import { addToCart, findItem } from '../../scripts/store';
+
+  const main = document.querySelector<HTMLImageElement>('[data-gallery-main]');
+  document.querySelectorAll<HTMLElement>('[data-gallery-thumb]').forEach((thumb) => {
+    thumb.addEventListener('click', () => {
+      document.querySelectorAll('[data-gallery-thumb]').forEach((t) => t.classList.remove('is-active'));
+      thumb.classList.add('is-active');
+      if (main && thumb.dataset.galleryThumb) {
+        main.style.opacity = '0';
+        window.setTimeout(() => {
+          main.src = thumb.dataset.galleryThumb as string;
+          main.style.opacity = '1';
+        }, 120);
+      }
+    });
+  });
+  if (main) main.style.transition = 'opacity .25s ease';
+
+  // cursor-driven zoom inside the frame
+  const zoom = document.querySelector<HTMLElement>('[data-zoom]');
+  zoom?.addEventListener('pointermove', (e) => {
+    if (window.matchMedia('(pointer: coarse)').matches || !main) return;
+    const r = zoom.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * 100;
+    const y = ((e.clientY - r.top) / r.height) * 100;
+    main.style.transformOrigin = `${x}% ${y}%`;
+    main.style.transform = 'scale(1.7)';
+  });
+  zoom?.addEventListener('pointerleave', () => {
+    if (!main) return;
+    main.style.transform = 'scale(1)';
+    main.style.transformOrigin = 'center';
+  });
+
+  // colour + quantity + add
+  let selectedColor = document.querySelector<HTMLElement>('[data-pdp-colors] .swatch')?.dataset.name ?? '';
+  const colorName = document.querySelector<HTMLElement>('[data-color-name]');
+  document.querySelectorAll<HTMLElement>('[data-pdp-colors] .swatch').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-pdp-colors] .swatch').forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
+      selectedColor = btn.dataset.name ?? '';
+      if (colorName) colorName.textContent = selectedColor;
+    });
+  });
+
+  let qty = 1;
+  const qtyValue = document.querySelector<HTMLElement>('[data-pdp-qty-value]');
+  document.querySelectorAll<HTMLElement>('[data-pdp-qty]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      qty = Math.min(9, Math.max(1, qty + Number(btn.dataset.pdpQty)));
+      if (qtyValue) qtyValue.textContent = String(qty);
+    });
+  });
+
+  const addBtn = document.querySelector<HTMLElement>('[data-pdp-add]');
+  const shell = window as unknown as { NOVARA?: { toast: (m: string) => void; openDrawer: () => void } };
+  addBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const id = addBtn.dataset.id!;
+    addToCart(id, qty, selectedColor);
+    shell.NOVARA?.toast(`${findItem(id)?.name ?? 'Object'} added — ${selectedColor}`);
+    shell.NOVARA?.openDrawer();
+  });
+</script>

@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+import { url, money } from '../lib/paths';
+import { categoryName, type Product } from '../data/products';
+
+export interface Props {
+  product: Product;
+  index?: number;
+  reveal?: boolean;
+}
+const { product, index = 0, reveal = true } = Astro.props;
+const href = url(`/product/${product.slug}`);
+---
+
+<article
+  class="pcard"
+  data-category={product.category}
+  data-name={product.name}
+  data-price={String(product.price)}
+  data-rating={String(product.rating)}
+  data-order={String(index)}
+  data-tilt="5"
+  data-reveal={reveal ? 'true' : undefined}
+  data-reveal-delay={String(index * 60)}
+>
+  <div class="pcard__media" data-tilt-inner>
+    <a href={href} data-cursor-label="View" aria-label={`${product.name} — ${money(product.price)}`}>
+      <img
+        src={url(product.images.card)}
+        alt={product.name}
+        width="760"
+        height="950"
+        loading={index < 4 ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={index < 2 ? 'high' : 'auto'}
+      />
+    </a>
+    <div class="pcard__badges">
+      {product.badge && <span class="pcard__badge">{product.badge}</span>}
+      {product.compareAt && <span class="pcard__badge pcard__badge--sale">Sale</span>}
+    </div>
+    <button
+      class="pcard__fav"
+      type="button"
+      data-wish={product.id}
+      aria-pressed="false"
+      aria-label={`Save ${product.name} to wishlist`}
+    >
+      <Icon name="heart" size={15} />
+    </button>
+    <div class="pcard__quick">
+      <button class="btn" type="button" data-add-to-cart={product.id}>Add to bag</button>
+      <button class="btn" type="button" data-quick-view={product.id} aria-label="Quick view">Quick view</button>
+    </div>
+  </div>
+
+  <div class="pcard__meta">
+    <div>
+      <a class="pcard__name" href={href}>{product.name}</a>
+      <div class="pcard__cat">{categoryName(product.category)}</div>
+      <div class="pcard__swatches" aria-hidden="true">
+        {product.colors.slice(0, 4).map((c) => <i style={`background:${c.hex}`} />)}
+      </div>
+    </div>
+    <div class="pcard__price">
+      {money(product.price)}
+      {product.compareAt && <s>{money(product.compareAt)}</s>}
+    </div>
+  </div>
+</article>

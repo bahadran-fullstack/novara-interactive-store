@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import BentoFeatured from '../components/BentoFeatured.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import StorySection from '../components/StorySection.astro';
+import CollectionsRail from '../components/CollectionsRail.astro';
+import Showcase from '../components/Showcase.astro';
+import Bestsellers from '../components/Bestsellers.astro';
+import Editorial from '../components/Editorial.astro';
+import Newsletter from '../components/Newsletter.astro';
+---
+
+<BaseLayout
+  headerTheme="dark"
+  preloader={true}
+  page="home"
+  title="NOVARA — Objects for slow living"
+  description="NOVARA makes ten considered objects: sculptural lighting, hand-thrown ceramics, undyed textiles and honest electronics. Explore the collection in real-time 3D."
+>
+  <Hero />
+  <Marquee />
+  <BentoFeatured />
+  <section class="section--tight">
+    <TrustStrip />
+  </section>
+  <StorySection />
+  <CollectionsRail />
+  <Showcase />
+  <Bestsellers />
+  <Editorial />
+  <Newsletter />
+</BaseLayout>

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { posts } from '../../data/journal';
+import { url, formatDate } from '../../lib/paths';
+
+const [lead, ...rest] = posts;
+---
+
+<BaseLayout page="journal" title="Journal — NOVARA" description="Notes on craft, care and living with fewer, better objects.">
+  <PageHero eyebrow="Journal" title="Notes from the studio floor." lede="Craft, care and the occasional argument about rim thickness. Written by the people who make the objects." crumbs={[{ label: 'Journal' }]} />
+
+  <section class="wrap" style="padding-bottom:clamp(30px,5vw,70px)">
+    <a class="post-lead" href={url(`/journal/${lead!.slug}`)} data-cursor-label="Read">
+      <div class="post-lead__media">
+        <img src={url(lead!.cover)} alt={lead!.title} width="1400" height="1750" loading="eager" decoding="async" />
+      </div>
+      <div class="post-lead__body">
+        <span class="eyebrow"><span style="color:var(--coral)">Featured</span> — {lead!.category}</span>
+        <h2 class="display d2">{lead!.title}</h2>
+        <p class="lede">{lead!.excerpt}</p>
+        <span class="post-meta">{formatDate(lead!.date)} · {lead!.readTime} · {lead!.author}</span>
+        <span class="link-u">Read the piece →</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <div class="journal-grid">
+        {rest.map((post, i) => (
+          <a class="post-card" href={url(`/journal/${post.slug}`)} data-reveal data-reveal-delay={String(i * 90)}>
+            <div class="post-card__media">
+              <img src={url(post.cover)} alt={post.title} width="1200" height="900" loading="lazy" decoding="async" />
+            </div>
+            <span class="post-meta">{post.category} · {post.readTime}</span>
+            <h3>{post.title}</h3>
+            <p class="muted" style="font-size:14px">{post.excerpt}</p>
+            <span class="link-u">Read →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Newsletter />
+</BaseLayout>
+
+<style>
+  .post-lead {
+    display: grid;
+    gap: clamp(18px, 3vw, 44px);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .post-lead {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+  }
+  .post-lead__media {
+    border-radius: var(--radius-l);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+  }
+  @media (min-width: 900px) {
+    .post-lead__media {
+      aspect-ratio: 4 / 5;
+    }
+  }
+  .post-lead__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease-out);
+  }
+  .post-lead:hover .post-lead__media img {
+    transform: scale(1.04);
+  }
+  .post-lead__body {
+    display: grid;
+    gap: 14px;
+    align-content: center;
+  }
+</style>

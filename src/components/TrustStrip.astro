@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+
+const items = [
+  { icon: 'truck', title: 'Carbon-neutral shipping', text: 'Free over $250, 2–4 days in the EU' },
+  { icon: 'refresh', title: '30-day returns', text: 'Sent back in the original box' },
+  { icon: 'shield', title: '2-year guarantee', text: 'Repaired, not replaced, where we can' },
+  { icon: 'headphones', title: 'Real humans', text: 'studio@novara.studio — replies in a day' },
+];
+---
+
+<div class="wrap">
+  <div class="trust">
+    {items.map((item) => (
+      <div class="trust__item" data-reveal>
+        <Icon name={item.icon} size={20} />
+        <div>
+          <strong>{item.title}</strong>
+          <span>{item.text}</span>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

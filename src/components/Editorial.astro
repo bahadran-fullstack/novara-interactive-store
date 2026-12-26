@@ -1,0 +1,65 @@
+---
+import { url, formatDate } from '../lib/paths';
+import { posts } from '../data/journal';
+
+const featured = posts[0]!;
+const rest = posts.slice(1, 4);
+const driftImages = [
+  'images/editorial/editorial-glass.webp',
+  'images/editorial/story-textile.webp',
+  'images/products/orbit-brass-candleholder-detail.webp',
+  'images/editorial/editorial-sound.webp',
+  'images/editorial/wide-craft.webp',
+  'images/products/ripple-glass-carafe-detail.webp',
+];
+---
+
+<section class="section editorial" data-tone="light" data-parallax-scope>
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" data-reveal><span style="color:var(--coral)">06</span> — Editorial</span>
+        <h2 class="display d2" data-split style="margin-top:14px">Notes from the studio floor.</h2>
+      </div>
+      <p class="lede" data-reveal data-reveal-delay="100">
+        Craft, care and the occasional argument about a rim thickness. Written by the people who
+        make the objects.
+      </p>
+    </div>
+
+    <div class="editorial__mosaic">
+      <a class="ed-card ed-card--big" href={url(`/journal/${featured.slug}`)} data-reveal="mask" data-cursor-label="Read">
+        <img src={url(featured.cover)} alt={featured.title} width="1400" height="1750" loading="lazy" decoding="async" style="aspect-ratio:4/5" />
+        <div class="ed-card__body">
+          <span class="post-meta" style="color:rgba(252,250,246,.7)">{featured.category} · {formatDate(featured.date)}</span>
+          <h3>{featured.title}</h3>
+          <p>{featured.excerpt}</p>
+        </div>
+      </a>
+      {rest.map((post, i) => (
+        <a class={`ed-card ${i === 0 ? 'ed-card--small' : ''}`} href={url(`/journal/${post.slug}`)} data-reveal="mask" data-reveal-delay={String(i * 120)}>
+          <img src={url(post.cover)} alt={post.title} width="1200" height="1500" loading="lazy" decoding="async" style={i === 0 ? 'aspect-ratio:3/4' : 'aspect-ratio:16/11'} />
+          <div class="ed-card__body">
+            <span class="post-meta" style="color:rgba(252,250,246,.7)">{post.category} · {post.readTime}</span>
+            <h3>{post.title}</h3>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div class="drift" style="margin-top:clamp(30px,5vw,60px)">
+    <div class="drift__row" data-drift="left">
+      {driftImages.map((src) => (
+        <img src={url(src)} alt="" width="320" height="240" loading="lazy" decoding="async" />
+      ))}
+    </div>
+  </div>
+  <div class="drift">
+    <div class="drift__row" data-drift="right">
+      {[...driftImages].reverse().map((src) => (
+        <img src={url(src)} alt="" width="320" height="240" loading="lazy" decoding="async" />
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+---
+import ProductCard from './ProductCard.astro';
+import { url } from '../lib/paths';
+import { categories, products } from '../data/products';
+
+const list = products;
+---
+
+<section class="section bg-deep" data-tone="light" id="bestsellers">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" data-reveal><span style="color:var(--coral)">05</span> — The collection</span>
+        <h2 class="display d2" data-split style="margin-top:14px">Everything we make, right now.</h2>
+      </div>
+      <p class="lede" data-reveal>
+        Filter by family. Every card tilts under your cursor, every bag button really adds to the
+        bag, and everything survives a refresh.
+      </p>
+    </div>
+
+    <div class="shopbar" style="position:static;background:none;padding-block-end:20px;margin-bottom:26px">
+      <div class="chip-row" data-filter-tabs>
+        <button class="chip is-active" data-filter="all" type="button">All <span class="muted">({list.length})</span></button>
+        {categories.map((c) => (
+          <button class="chip" data-filter={c.slug} type="button">
+            {c.name} <span class="muted">({list.filter((p) => p.category === c.slug).length})</span>
+          </button>
+        ))}
+      </div>
+      <a class="link-u" href={url('/shop')}>Full catalogue →</a>
+    </div>
+
+    <div class="grid-products" data-filter-grid>
+      {list.map((p, i) => <ProductCard product={p} index={i} />)}
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLElement>('[data-filter-tabs] [data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-filter-grid] .pcard');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.classList.remove('is-active'));
+      tab.classList.add('is-active');
+      const filter = tab.dataset.filter;
+      cards.forEach((card) => {
+        card.style.display = filter === 'all' || card.dataset.category === filter ? '' : 'none';
+      });
+    });
+  });
+</script>
