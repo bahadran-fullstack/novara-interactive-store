@@ -1,21 +1,24 @@
-# NOVARA — Interactive Storefront
+# نواره (NOVARA) — فروشگاه تعاملی
 
-A design-showcase e-commerce experience: **Astro + TypeScript + three.js + GSAP**, with a
-real-time 3D hero, a colour-configurable 3D product viewer, and a fully working
-cart / wishlist / compare / search front-end backed by `localStorage`.
+یک تجربهٔ فروشگاهیِ نمایشی با **Astro + TypeScript + three.js + GSAP**: هیروی سه‌بعدی،
+کانفیگوراتور سه‌بعدیِ محصول، گالری سه‌بعدیِ حلقه‌ای، و یک فرانت‌اندِ کاملاً کارکنندهٔ
+سبد خرید / علاقه‌مندی / مقایسه / جست‌وجو که روی `localStorage` می‌نشیند.
 
-**Live:** https://bahadran-fullstack.github.io/novara-interactive-store/
+کل رابط فارسی و راست‌به‌چپ است (قلم‌های استعداد و وزیرمتن، قیمت به تومان، اعداد و تاریخ‌های فارسی).
 
-## Highlights
+**نسخهٔ آنلاین:** https://bahadran-fullstack.github.io/novara-interactive-store/
 
-- **WebGL hero** — a procedurally lit chrome composition; pointer parallax, scroll-driven camera, DPR caps, visibility-aware render loop, static frame for `prefers-reduced-motion`.
-- **3D product configurator** — the Lumen Arc lamp modelled in three.js; the finish swatches in the UI change the actual material colour in real time.
-- **Scroll choreography** — GSAP ScrollTrigger: pinned horizontal collections rail, sticky brand-story chapters with cross-fading imagery, parallax layers, word-split reveals, counters.
-- **Store interactions** — add/remove, quantity, discounts, wishlist, compare (max 4), search, category filter, sorting, quick view, persisted across refresh.
-- **14 page types** — home, shop, product, search, cart, wishlist, compare, checkout (demo), about, contact, journal index + article, login, account, FAQ, legal.
-- **Performance** — local WebP imagery (no external image hosts), self-hosted subset fonts, code-split three/gsap chunks, lazy loading, no layout shift.
+## سرفصل‌ها
 
-## Commands
+- **هیروی WebGL** — ترکیب کروم با نورِ پروسیجرال؛ پارالاکس نشانگر، دوربینِ اسکرول‌محور، سقف DPR، رندر ویوپورت‌آگاه و تک‌فریم برای `prefers-reduced-motion`.
+- **کانفیگوراتور سه‌بعدی** — چراغ لومن آرک مدل‌شده در three.js؛ سوآچ‌های رنگ، متریال را در لحظه عوض می‌کنند.
+- **گالری سه‌بعدی** — ده شیء روی یک حلقه، چرخش با درگ/اسکرول/نشانگر، بازتاب محو و کپشن زنده.
+- **کارگردانی اسکرول** — GSAP ScrollTrigger: ریل افقیِ pin‌شده، چپترهای چسبانِ داستان برند، لایه‌های پارالاکس، ریویل کلمه‌به‌کلمه و شمارنده‌های فارسی.
+- **تعاملات فروشگاه** — افزودن/حذف، تعداد، تخفیف، علاقه‌مندی، مقایسه (حداکثر ۴)، جست‌وجو، فیلتر خانواده و مرتب‌سازی؛ همه بعد از رفرش می‌مانند.
+- **۱۴+ نوع صفحه** — خانه، فروشگاه، محصول، جست‌وجو، سبد، علاقه‌مندی، مقایسه، تسویه‌حساب (نمایشی)، درباره، تماس، مجله + مقاله، ورود، حساب، پرسش‌ها، حقوقی.
+- **کارایی** — تصاویر WebP محلی، فونت‌های سلف‌هاست، چانک‌های جدا برای three/gsap، لود تنبل و بدون جابه‌جایی چیدمان.
+
+## دستورها
 
 ```bash
 npm install
@@ -24,7 +27,7 @@ npm run build    # astro check + astro build
 npm run preview
 ```
 
-## Notes
+## یادداشت
 
-This is a demonstration storefront. No payment is processed and no order is dispatched.
-Cart, wishlist, compare and demo orders live in your browser's `localStorage` only.
+این یک فروشگاه نمایشی است. هیچ پرداختی انجام نمی‌شود و هیچ سفارشی ارسال نمی‌شود.
+سبد، علاقه‌مندی، مقایسه و سفارش‌های نمایشی فقط در `localStorage` مرورگر شما می‌مانند.
