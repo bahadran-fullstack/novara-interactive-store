@@ -204,6 +204,9 @@ function initCursor(): void {
       document.body.classList.add('cursor-on');
       const target = (e.target as HTMLElement).closest<HTMLElement>('[data-cursor-label], a, button');
       const label = target?.getAttribute('data-cursor-label') ?? '';
+      const onDark = Boolean((e.target as HTMLElement).closest?.('[data-dark]'));
+      ring.classList.toggle('is-dark', onDark);
+      dot.classList.toggle('is-dark', onDark);
       ring.classList.toggle('is-active', Boolean(label));
       const labelEl = ring.querySelector<HTMLElement>('.cursor__label');
       if (labelEl) labelEl.textContent = label;
@@ -215,21 +218,6 @@ function initCursor(): void {
     document.body.classList.remove('cursor-on');
   });
 
-  // invert cursor over dark sections
-  const darkSections = '[data-dark]';
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const isDark = true;
-          ring.classList.toggle('is-dark', isDark);
-          dot.classList.toggle('is-dark', isDark);
-        }
-      });
-    },
-    { rootMargin: '-45% 0px -45% 0px' },
-  );
-  document.querySelectorAll(darkSections).forEach((el) => io.observe(el));
 }
 
 /* ---------------------------------------------------------------- reveals */

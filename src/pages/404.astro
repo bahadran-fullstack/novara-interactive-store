@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/paths';
+---
+
+<BaseLayout page="404" title="Lost — NOVARA" description="That page does not exist.">
+  <section class="wrap" style="min-height:100svh;display:grid;align-content:center;padding-top:calc(var(--header-h) + 40px);padding-bottom:60px">
+    <span class="eyebrow"><span style="color:var(--coral)">404</span> — Nothing here</span>
+    <h1 class="display d1" style="margin-top:16px;max-width:16ch">This shelf is empty.</h1>
+    <p class="lede" style="margin-top:18px">The page you were looking for does not exist — or it was one of the two objects we retired.</p>
+    <div class="row" style="margin-top:26px">
+      <a class="btn" href={url('/')}>Back to the studio</a>
+      <a class="btn btn--ghost" href={url('/shop')}>Shop the ten objects</a>
+    </div>
+  </section>
+</BaseLayout>
